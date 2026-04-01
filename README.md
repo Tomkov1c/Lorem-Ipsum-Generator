@@ -9,9 +9,8 @@ Simply type `lorem` to start. Select what you want to generate. Add a number to 
 
 When I design I usually use Lorem Ipsum because I'm too lazy to write something myself. I usually go on a Lorem Ipsum generator I find on google, I wanted to remove the extra step, so I made this plugin that I could use from Flow Launcher. 
 
-<p align="center"><img src="./.github/screenshot.gif" alt="screenshot"></p>
 
-## ⌨️ Features
+## Features
 
 * Generate Words (custom amount of them in a string)
 * Generate a Paragraph (custom amount of sentences in it)
@@ -19,27 +18,24 @@ When I design I usually use Lorem Ipsum because I'm too lazy to write something 
 * Generate a Title (custom amount of words in it)
 
 <br>
-
-## 📅 Planed Features
-~~*I need to learn how to implement them first :)*~~
-
-- [x] Setting default range / amount ...
-- [] Subtype settings
-- [] Legth range and precision
-- [] Type specific settings
-- [] More types that can be generated
-
-<br>
-
-# ⬇️ Installation:
-
-### Flow Launcher:
+    
+## How to install:
 Type this in the flow launcher and press enter.
 ```
 pm install lorem
 ```
 
-##
-[!["Buy Me A Coffee"](https://global.discourse-cdn.com/mcneel/uploads/default/original/4X/d/a/1/da14b0fbdaa177932b34765e3a0d1a2bdf450b45.svg)](https://ko-fi.com/tomkliner)
+## Planed Features
 
-Icons by [Icon8](https://icons8.com/)
+- [x] Setting default range / amount ...
+- [ ] Subtype settings
+- [ ] Legth range and precision
+- [ ] Type specific settings
+- [ ] More types that can be generated
+
+# Credits
+* Icons by [Icon8](https://icons8.com/)
+
+<a href="https://ko-fi.com/tomkliner">
+  <img alt="ghsponsors-singular" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/donate/kofi-singular_vector.svg">
+</a>
