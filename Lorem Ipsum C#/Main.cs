@@ -103,7 +103,7 @@ namespace Flow.Launcher.Plugin.LoremIpsumGenerator
                         IcoPath = queryText.Word.Icon, Action = clipboardWord
                     });
                 }
-                else if(afterKeyword[0] == 't') 
+                else if(afterKeyword[0] == 't')
                 {
                     results.Add(new Result
                     {
@@ -156,7 +156,7 @@ namespace Flow.Launcher.Plugin.LoremIpsumGenerator
             {
                 output += genWord() + (i != amount - 1 ? " " : null );
             }
-            
+
             Clipboard.SetText(output);
             return true;
         }

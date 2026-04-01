@@ -62,4 +62,8 @@
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
   </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="LoremWords.txt" />
+    </ItemGroup>
 </Project>
