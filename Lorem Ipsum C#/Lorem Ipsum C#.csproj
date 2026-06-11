@@ -65,5 +65,9 @@
 
   <ItemGroup>
     <EmbeddedResource Include="LoremWords.txt" />
-    </ItemGroup>
+    <EmbeddedResource Include="Languages\en.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>en.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
 </Project>
