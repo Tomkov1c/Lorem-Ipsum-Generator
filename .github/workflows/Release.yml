@@ -8,6 +8,11 @@ on:
     types:
       - closed
   workflow_dispatch:
+    inputs:
+      release_note:
+        description: 'Optional release note (appended to title)'
+        required: false
+        type: string
 jobs:
   build:
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.pull_request.merged }}
@@ -16,30 +21,35 @@ jobs:
       - uses: actions/checkout@v3
         with:
           submodules: true
-
       - name: Setup .NET
         uses: actions/setup-dotnet@v3
         with:
           dotnet-version: 7.0.x
-
       - name: Get version
         id: version
         uses: notiz-dev/github-action-json-property@release
         with:
           path: 'Lorem Ipsum C#/plugin.json'
           prop_path: 'Version'
-
       - run: echo ${{steps.version.outputs.prop}}
-
+      - name: Set release title
+        id: title
+        run: |
+          $version = "${{ steps.version.outputs.prop }}"
+          $note = "${{ github.event.inputs.release_note }}"
+          if ($note -ne "") {
+            echo "title=$version - $note" >> $env:GITHUB_OUTPUT
+          } else {
+            echo "title=$version" >> $env:GITHUB_OUTPUT
+          }
+        shell: pwsh
       - name: Restore dependencies
         run: dotnet restore
-
       - name: Build
         run: |
           cd "Lorem Ipsum C#"
           dotnet publish -c Release -r win-x64 --no-self-contained "Lorem Ipsum C#.csproj"
           7z a -tzip "Flow.Launcher.Plugin.LoremIpsumGenerator.zip" "./bin/Release/net7.0/win-x64/publish/*"
-
       - name: Read changelog
         id: changelog
         run: |
@@ -48,21 +58,19 @@ jobs:
           $escaped = $content -replace '%', '%25' -replace "`n", '%0A' -replace "`r", '%0D'
           echo "::set-output name=body::$escaped"
         shell: pwsh
-
       - name: Publish
         uses: softprops/action-gh-release@v1
         with:
           files: "Lorem Ipsum C#/Flow.Launcher.Plugin.LoremIpsumGenerator.zip"
           tag_name: "v${{steps.version.outputs.prop}}"
+          name: ${{ steps.title.outputs.title }}
           body: ${{ steps.changelog.outputs.body }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
       - name: Clear changelog
         run: |
           Clear-Content -Path ".github/CHANGELOG.md"
         shell: pwsh
-
       - name: Commit cleared changelog
         run: |
           git config user.name "github-actions[bot]"
