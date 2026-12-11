@@ -8,7 +8,7 @@
     <system:String x:Key="flowlauncher_plugin_lorem_sentence_title">Sentence</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_sentence_title_amount">Sentence with {0} words</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_sentence_title_amount_one">Sentence with {0} word</system:String>
-    <system:String x:Key="flowlauncher_plugin_lorem_sentence_hint">Add a number to set the amount of words, e.g. "s 12"</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_sentence_hint">Add a number or a range to set the amount of words, e.g. "s 12" or "s 5-12"</system:String>
 
     <system:String x:Key="flowlauncher_plugin_lorem_paragraph_title">Paragraph</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_paragraph_title_amount">Paragraph with {0} sentences</system:String>
@@ -16,17 +16,17 @@
     <system:String x:Key="flowlauncher_plugin_lorem_paragraph_title_multi">{1} paragraphs</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_paragraph_title_multi_amount">{1} paragraphs with {0} sentences each</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_paragraph_title_multi_amount_one">{1} paragraphs with {0} sentence each</system:String>
-    <system:String x:Key="flowlauncher_plugin_lorem_paragraph_hint">Add a number to set the amount of sentences, e.g. "p 3"</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_paragraph_hint">Add a number or a range to set the amount of sentences, e.g. "p 3" or "p 3-6"</system:String>
 
     <system:String x:Key="flowlauncher_plugin_lorem_words_title">Words</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_words_title_amount">{0} words</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_words_title_amount_one">{0} word</system:String>
-    <system:String x:Key="flowlauncher_plugin_lorem_words_hint">Add a number to set the amount of words, e.g. "w 5"</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_words_hint">Add a number or a range to set the amount of words, e.g. "w 5" or "w 3-8"</system:String>
 
     <system:String x:Key="flowlauncher_plugin_lorem_title_title">Title</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_title_title_amount">Title with {0} words</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_title_title_amount_one">Title with {0} word</system:String>
-    <system:String x:Key="flowlauncher_plugin_lorem_title_hint">Add a number to set the amount of words, e.g. "t 4"</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_title_hint">Add a number or a range to set the amount of words, e.g. "t 4" or "t 2-6"</system:String>
 
     <system:String x:Key="flowlauncher_plugin_lorem_error_title">Incorrect query</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_error_subtitle">Type s (sentence), p (paragraph), w (words) or t (title), optionally followed by a number.</system:String>
@@ -34,7 +34,12 @@
     <system:String x:Key="flowlauncher_plugin_lorem_group_defaults">Defaults</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_group_punctuation">Punctuation</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_group_format">Formatting</system:String>
-    <system:String x:Key="flowlauncher_plugin_lorem_setting_default_desc">Used when you don't type a number.</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_setting_default_desc">Used when you don't type a number. Range picks a random amount each time.</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_amount_mode_fixed">Fixed</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_amount_mode_range">Range</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_setting_amount">Amount</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_setting_range_min">Minimum</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_setting_range_max">Maximum</system:String>
 
     <system:String x:Key="flowlauncher_plugin_lorem_section_sentence">Sentence</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_section_paragraph">Paragraph</system:String>
@@ -51,9 +56,10 @@
 
     <system:String x:Key="flowlauncher_plugin_lorem_setting_paragraph_sentences">Sentences per paragraph</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_setting_paragraph_words">Words per sentence</system:String>
-    <system:String x:Key="flowlauncher_plugin_lorem_setting_paragraph_words_desc">Average sentence length (1–100).</system:String>
-    <system:String x:Key="flowlauncher_plugin_lorem_setting_paragraph_variation">Length variation</system:String>
-    <system:String x:Key="flowlauncher_plugin_lorem_setting_paragraph_variation_desc">Sentences can be up to this many words shorter or longer. 0 makes them all the same length.</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_setting_paragraph_words_desc">Fixed gives every sentence the same length; Range picks a random length for each sentence (1–100).</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_setting_paragraph_words_fixed">Words</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_setting_paragraph_words_min">Minimum words</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_setting_paragraph_words_max">Maximum words</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_setting_paragraph_count">Number of paragraphs</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_setting_paragraph_count_desc">How many paragraphs to generate (1–10), separated by blank lines.</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_setting_lorem_start">Start with "Lorem ipsum"</system:String>

@@ -23,10 +23,11 @@ namespace Flow.Launcher.Plugin.LoremIpsumGenerator
         private const int EagerLimit = 20_000;
 
         /// <summary>
-        /// "", "s", "sentence", "s 12", "s12", "12" – an optional type prefix followed by an optional number.
+        /// "", "s", "sentence", "s 12", "s12", "12", "s 5-12", "5-12": an optional type prefix followed by an optional
+        /// number or range. A trailing "-" (still typing the range, e.g. "s 5-") is accepted and ignored.
         /// </summary>
         private static readonly Regex QueryPattern = new(
-            @"^(?<type>[a-z]*)\s*(?<amount>\d+)?$",
+            @"^(?<type>[a-z]*)\s*(?:(?<min>\d+)(?:\s*-\s*(?<max>\d+)?)?)?$",
             RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
         private PluginInitContext context = null!;
@@ -45,7 +46,7 @@ namespace Flow.Launcher.Plugin.LoremIpsumGenerator
                 return new List<Result> { ErrorResult() };
 
             string typeToken = match.Groups["type"].Value;
-            int? amount = ParseAmount(match.Groups["amount"]);
+            AmountRange? amount = ParseAmount(match.Groups["min"], match.Groups["max"]);
 
             var types = LoremType.All
                 .Where(t => t.Name.StartsWith(typeToken, StringComparison.OrdinalIgnoreCase))
@@ -59,12 +60,12 @@ namespace Flow.Launcher.Plugin.LoremIpsumGenerator
                 .ToList();
         }
 
-        /// <param name="typedAmount">The number from the query, or null to use the type's default from settings.</param>
-        private Result CreateResult(LoremType type, int? typedAmount, int score)
+        /// <param name="typedAmount">The number or range from the query, or null to use the type's default from settings.</param>
+        private Result CreateResult(LoremType type, AmountRange? typedAmount, int score)
         {
-            int amount = typedAmount ?? type.DefaultAmount(settings);
-
             int seed = Random.Shared.Next();
+            int amount = (typedAmount ?? type.DefaultAmount(settings)).Pick(new Random(seed));
+
             string text = type.Generate(amount, settings, new Random(seed), EagerLimit);
             bool complete = text.Length < EagerLimit;
             int blocks = type.Blocks?.Invoke(settings) ?? 1;
@@ -75,7 +76,7 @@ namespace Flow.Launcher.Plugin.LoremIpsumGenerator
 
             return new Result
             {
-                Title = ResultTitle(type, typedAmount, blocks),
+                Title = ResultTitle(type, typedAmount is null ? null : amount, blocks),
                 SubTitle = Preview(text),
                 TitleToolTip = Translate($"{type.Name}_hint"),
                 SubTitleToolTip = text.Length > PreviewLength ? Shorten(text, ToolTipLength) : null,
@@ -91,8 +92,8 @@ namespace Flow.Launcher.Plugin.LoremIpsumGenerator
         }
 
         /// <summary>
-        /// Just the type ("Sentence", "3 paragraphs") by default; once a number is typed, the amount is added
-        /// ("Sentence with 12 words"). See the key comment in Languages/en.xaml.
+        /// Just the type ("Sentence", "3 paragraphs") by default; once a number or range is typed, the amount actually
+        /// used is added ("Sentence with 12 words"). See the key comment in Languages/en.xaml.
         /// </summary>
         private string ResultTitle(LoremType type, int? typedAmount, int blocks)
         {
@@ -110,13 +111,19 @@ namespace Flow.Launcher.Plugin.LoremIpsumGenerator
             IcoPath = LoremType.ErrorIcon
         };
 
-        private static int? ParseAmount(Group group)
+        /// <summary>"12" is a fixed amount, "5-12" (or "12-5") a range; both bounds are clamped to 1–500.</summary>
+        private static AmountRange? ParseAmount(Group min, Group max)
         {
-            if (!group.Success) return null;
-            return int.TryParse(group.Value, NumberStyles.None, CultureInfo.InvariantCulture, out int value)
+            if (!min.Success) return null;
+            int low = ParseNumber(min.Value);
+            return new AmountRange(low, max.Success ? ParseNumber(max.Value) : low);
+        }
+
+        /// <summary>Digits only (guaranteed by the regex), so a failed parse can only mean overflow.</summary>
+        private static int ParseNumber(string digits) =>
+            int.TryParse(digits, NumberStyles.None, CultureInfo.InvariantCulture, out int value)
                 ? Settings.Clamp(value)
                 : Settings.MaxAmount;
-        }
 
         /// <summary>Single-line preview: paragraph breaks become " ¶ ", other line breaks become spaces.</summary>
         private static string Preview(string text)

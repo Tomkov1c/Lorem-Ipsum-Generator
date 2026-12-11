@@ -48,13 +48,32 @@
 
             <StackPanel x:Name="SentencePage" Visibility="Collapsed">
                 <TextBlock Style="{StaticResource FirstGroupHeader}" Text="{DynamicResource flowlauncher_plugin_lorem_group_defaults}" />
-                <ui:SettingsCard Margin="{StaticResource CardSpacing}"
-                                 Header="{DynamicResource flowlauncher_plugin_lorem_setting_sentence_words}"
-                                 Description="{DynamicResource flowlauncher_plugin_lorem_setting_default_desc}">
-                    <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE8E4;" /></ui:SettingsCard.HeaderIcon>
-                    <ui:NumberBox Value="{Binding Sentence.Words, Mode=TwoWay}" Minimum="1" Maximum="500"
-                                  SpinButtonPlacementMode="Compact" Width="{StaticResource InputWidth}" MinWidth="{StaticResource InputWidth}" />
-                </ui:SettingsCard>
+                <ui:SettingsExpander x:Name="SentenceAmount" Margin="{StaticResource CardSpacing}"
+                                     Header="{DynamicResource flowlauncher_plugin_lorem_setting_sentence_words}"
+                                     Description="{DynamicResource flowlauncher_plugin_lorem_setting_default_desc}">
+                    <ui:SettingsExpander.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE8E4;" /></ui:SettingsExpander.HeaderIcon>
+                    <ComboBox x:Name="SentenceAmountMode" SelectedValuePath="Tag" SelectedValue="{Binding Sentence.AmountMode}" Width="{StaticResource ExpanderInputWidth}" MinWidth="{StaticResource ExpanderInputWidth}">
+                        <ComboBoxItem Tag="{x:Static lorem:AmountMode.Fixed}" Content="{DynamicResource flowlauncher_plugin_lorem_amount_mode_fixed}" />
+                        <ComboBoxItem Tag="{x:Static lorem:AmountMode.Range}" Content="{DynamicResource flowlauncher_plugin_lorem_amount_mode_range}" />
+                    </ComboBox>
+                    <ui:SettingsExpander.Items>
+                        <ui:SettingsCard x:Name="SentenceAmountFixed" Header="{DynamicResource flowlauncher_plugin_lorem_setting_amount}">
+                            <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE8EF;" /></ui:SettingsCard.HeaderIcon>
+                            <ui:NumberBox Value="{Binding Sentence.Words, Mode=TwoWay}" Minimum="1" Maximum="500"
+                                          SpinButtonPlacementMode="Compact" Width="{StaticResource ExpanderInputWidth}" MinWidth="{StaticResource ExpanderInputWidth}" />
+                        </ui:SettingsCard>
+                        <ui:SettingsCard x:Name="SentenceAmountMin" Header="{DynamicResource flowlauncher_plugin_lorem_setting_range_min}">
+                            <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE738;" /></ui:SettingsCard.HeaderIcon>
+                            <ui:NumberBox Value="{Binding Sentence.RangeMin, Mode=TwoWay}" Minimum="1" Maximum="500"
+                                          SpinButtonPlacementMode="Compact" Width="{StaticResource ExpanderInputWidth}" MinWidth="{StaticResource ExpanderInputWidth}" />
+                        </ui:SettingsCard>
+                        <ui:SettingsCard x:Name="SentenceAmountMax" Header="{DynamicResource flowlauncher_plugin_lorem_setting_range_max}">
+                            <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE710;" /></ui:SettingsCard.HeaderIcon>
+                            <ui:NumberBox Value="{Binding Sentence.RangeMax, Mode=TwoWay}" Minimum="1" Maximum="500"
+                                          SpinButtonPlacementMode="Compact" Width="{StaticResource ExpanderInputWidth}" MinWidth="{StaticResource ExpanderInputWidth}" />
+                        </ui:SettingsCard>
+                    </ui:SettingsExpander.Items>
+                </ui:SettingsExpander>
 
                 <TextBlock Style="{StaticResource GroupHeader}" Text="{DynamicResource flowlauncher_plugin_lorem_group_punctuation}" />
                 <ui:SettingsCard Margin="{StaticResource CardSpacing}"
@@ -76,13 +95,32 @@
 
             <StackPanel x:Name="ParagraphPage" Visibility="Collapsed">
                 <TextBlock Style="{StaticResource FirstGroupHeader}" Text="{DynamicResource flowlauncher_plugin_lorem_group_defaults}" />
-                <ui:SettingsCard Margin="{StaticResource CardSpacing}"
-                                 Header="{DynamicResource flowlauncher_plugin_lorem_setting_paragraph_sentences}"
-                                 Description="{DynamicResource flowlauncher_plugin_lorem_setting_default_desc}">
-                    <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE8FD;" /></ui:SettingsCard.HeaderIcon>
-                    <ui:NumberBox Value="{Binding Paragraph.Sentences, Mode=TwoWay}" Minimum="1" Maximum="500"
-                                  SpinButtonPlacementMode="Compact" Width="{StaticResource InputWidth}" MinWidth="{StaticResource InputWidth}" />
-                </ui:SettingsCard>
+                <ui:SettingsExpander x:Name="ParagraphAmount" Margin="{StaticResource CardSpacing}"
+                                     Header="{DynamicResource flowlauncher_plugin_lorem_setting_paragraph_sentences}"
+                                     Description="{DynamicResource flowlauncher_plugin_lorem_setting_default_desc}">
+                    <ui:SettingsExpander.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE8FD;" /></ui:SettingsExpander.HeaderIcon>
+                    <ComboBox x:Name="ParagraphAmountMode" SelectedValuePath="Tag" SelectedValue="{Binding Paragraph.AmountMode}" Width="{StaticResource ExpanderInputWidth}" MinWidth="{StaticResource ExpanderInputWidth}">
+                        <ComboBoxItem Tag="{x:Static lorem:AmountMode.Fixed}" Content="{DynamicResource flowlauncher_plugin_lorem_amount_mode_fixed}" />
+                        <ComboBoxItem Tag="{x:Static lorem:AmountMode.Range}" Content="{DynamicResource flowlauncher_plugin_lorem_amount_mode_range}" />
+                    </ComboBox>
+                    <ui:SettingsExpander.Items>
+                        <ui:SettingsCard x:Name="ParagraphAmountFixed" Header="{DynamicResource flowlauncher_plugin_lorem_setting_amount}">
+                            <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE8EF;" /></ui:SettingsCard.HeaderIcon>
+                            <ui:NumberBox Value="{Binding Paragraph.Sentences, Mode=TwoWay}" Minimum="1" Maximum="500"
+                                          SpinButtonPlacementMode="Compact" Width="{StaticResource ExpanderInputWidth}" MinWidth="{StaticResource ExpanderInputWidth}" />
+                        </ui:SettingsCard>
+                        <ui:SettingsCard x:Name="ParagraphAmountMin" Header="{DynamicResource flowlauncher_plugin_lorem_setting_range_min}">
+                            <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE738;" /></ui:SettingsCard.HeaderIcon>
+                            <ui:NumberBox Value="{Binding Paragraph.RangeMin, Mode=TwoWay}" Minimum="1" Maximum="500"
+                                          SpinButtonPlacementMode="Compact" Width="{StaticResource ExpanderInputWidth}" MinWidth="{StaticResource ExpanderInputWidth}" />
+                        </ui:SettingsCard>
+                        <ui:SettingsCard x:Name="ParagraphAmountMax" Header="{DynamicResource flowlauncher_plugin_lorem_setting_range_max}">
+                            <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE710;" /></ui:SettingsCard.HeaderIcon>
+                            <ui:NumberBox Value="{Binding Paragraph.RangeMax, Mode=TwoWay}" Minimum="1" Maximum="500"
+                                          SpinButtonPlacementMode="Compact" Width="{StaticResource ExpanderInputWidth}" MinWidth="{StaticResource ExpanderInputWidth}" />
+                        </ui:SettingsCard>
+                    </ui:SettingsExpander.Items>
+                </ui:SettingsExpander>
                 <ui:SettingsCard Margin="{StaticResource CardSpacing}"
                                  Header="{DynamicResource flowlauncher_plugin_lorem_setting_paragraph_count}"
                                  Description="{DynamicResource flowlauncher_plugin_lorem_setting_paragraph_count_desc}">
@@ -103,13 +141,24 @@
                         <ui:SettingsCard Header="{DynamicResource flowlauncher_plugin_lorem_setting_paragraph_words}"
                                          Description="{DynamicResource flowlauncher_plugin_lorem_setting_paragraph_words_desc}">
                             <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE9E9;" /></ui:SettingsCard.HeaderIcon>
+                            <ComboBox x:Name="ParagraphWordsAmountMode" SelectedValuePath="Tag" SelectedValue="{Binding Paragraph.WordsMode}" Width="{StaticResource ExpanderInputWidth}" MinWidth="{StaticResource ExpanderInputWidth}">
+                                <ComboBoxItem Tag="{x:Static lorem:AmountMode.Fixed}" Content="{DynamicResource flowlauncher_plugin_lorem_amount_mode_fixed}" />
+                                <ComboBoxItem Tag="{x:Static lorem:AmountMode.Range}" Content="{DynamicResource flowlauncher_plugin_lorem_amount_mode_range}" />
+                            </ComboBox>
+                        </ui:SettingsCard>
+                        <ui:SettingsCard x:Name="ParagraphWordsAmountFixed" Header="{DynamicResource flowlauncher_plugin_lorem_setting_paragraph_words_fixed}">
+                            <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE8EF;" /></ui:SettingsCard.HeaderIcon>
                             <ui:NumberBox Value="{Binding Paragraph.WordsPerSentence, Mode=TwoWay}" Minimum="1" Maximum="100"
                                           SpinButtonPlacementMode="Compact" Width="{StaticResource ExpanderInputWidth}" MinWidth="{StaticResource ExpanderInputWidth}" />
                         </ui:SettingsCard>
-                        <ui:SettingsCard Header="{DynamicResource flowlauncher_plugin_lorem_setting_paragraph_variation}"
-                                         Description="{DynamicResource flowlauncher_plugin_lorem_setting_paragraph_variation_desc}">
-                            <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE8CB;" /></ui:SettingsCard.HeaderIcon>
-                            <ui:NumberBox Value="{Binding Paragraph.Variation, Mode=TwoWay}" Minimum="0" Maximum="50"
+                        <ui:SettingsCard x:Name="ParagraphWordsAmountMin" Header="{DynamicResource flowlauncher_plugin_lorem_setting_paragraph_words_min}">
+                            <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE738;" /></ui:SettingsCard.HeaderIcon>
+                            <ui:NumberBox Value="{Binding Paragraph.WordsMin, Mode=TwoWay}" Minimum="1" Maximum="100"
+                                          SpinButtonPlacementMode="Compact" Width="{StaticResource ExpanderInputWidth}" MinWidth="{StaticResource ExpanderInputWidth}" />
+                        </ui:SettingsCard>
+                        <ui:SettingsCard x:Name="ParagraphWordsAmountMax" Header="{DynamicResource flowlauncher_plugin_lorem_setting_paragraph_words_max}">
+                            <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE710;" /></ui:SettingsCard.HeaderIcon>
+                            <ui:NumberBox Value="{Binding Paragraph.WordsMax, Mode=TwoWay}" Minimum="1" Maximum="100"
                                           SpinButtonPlacementMode="Compact" Width="{StaticResource ExpanderInputWidth}" MinWidth="{StaticResource ExpanderInputWidth}" />
                         </ui:SettingsCard>
                         <ui:SettingsCard Header="{DynamicResource flowlauncher_plugin_lorem_setting_commas}"
@@ -131,13 +180,32 @@
 
             <StackPanel x:Name="WordsPage" Visibility="Collapsed">
                 <TextBlock Style="{StaticResource FirstGroupHeader}" Text="{DynamicResource flowlauncher_plugin_lorem_group_defaults}" />
-                <ui:SettingsCard Margin="{StaticResource CardSpacing}"
-                                 Header="{DynamicResource flowlauncher_plugin_lorem_setting_word_count}"
-                                 Description="{DynamicResource flowlauncher_plugin_lorem_setting_default_desc}">
-                    <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE8AC;" /></ui:SettingsCard.HeaderIcon>
-                    <ui:NumberBox Value="{Binding Words.Count, Mode=TwoWay}" Minimum="1" Maximum="500"
-                                  SpinButtonPlacementMode="Compact" Width="{StaticResource InputWidth}" MinWidth="{StaticResource InputWidth}" />
-                </ui:SettingsCard>
+                <ui:SettingsExpander x:Name="WordsAmount" Margin="{StaticResource CardSpacing}"
+                                     Header="{DynamicResource flowlauncher_plugin_lorem_setting_word_count}"
+                                     Description="{DynamicResource flowlauncher_plugin_lorem_setting_default_desc}">
+                    <ui:SettingsExpander.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE8AC;" /></ui:SettingsExpander.HeaderIcon>
+                    <ComboBox x:Name="WordsAmountMode" SelectedValuePath="Tag" SelectedValue="{Binding Words.AmountMode}" Width="{StaticResource ExpanderInputWidth}" MinWidth="{StaticResource ExpanderInputWidth}">
+                        <ComboBoxItem Tag="{x:Static lorem:AmountMode.Fixed}" Content="{DynamicResource flowlauncher_plugin_lorem_amount_mode_fixed}" />
+                        <ComboBoxItem Tag="{x:Static lorem:AmountMode.Range}" Content="{DynamicResource flowlauncher_plugin_lorem_amount_mode_range}" />
+                    </ComboBox>
+                    <ui:SettingsExpander.Items>
+                        <ui:SettingsCard x:Name="WordsAmountFixed" Header="{DynamicResource flowlauncher_plugin_lorem_setting_amount}">
+                            <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE8EF;" /></ui:SettingsCard.HeaderIcon>
+                            <ui:NumberBox Value="{Binding Words.Count, Mode=TwoWay}" Minimum="1" Maximum="500"
+                                          SpinButtonPlacementMode="Compact" Width="{StaticResource ExpanderInputWidth}" MinWidth="{StaticResource ExpanderInputWidth}" />
+                        </ui:SettingsCard>
+                        <ui:SettingsCard x:Name="WordsAmountMin" Header="{DynamicResource flowlauncher_plugin_lorem_setting_range_min}">
+                            <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE738;" /></ui:SettingsCard.HeaderIcon>
+                            <ui:NumberBox Value="{Binding Words.RangeMin, Mode=TwoWay}" Minimum="1" Maximum="500"
+                                          SpinButtonPlacementMode="Compact" Width="{StaticResource ExpanderInputWidth}" MinWidth="{StaticResource ExpanderInputWidth}" />
+                        </ui:SettingsCard>
+                        <ui:SettingsCard x:Name="WordsAmountMax" Header="{DynamicResource flowlauncher_plugin_lorem_setting_range_max}">
+                            <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE710;" /></ui:SettingsCard.HeaderIcon>
+                            <ui:NumberBox Value="{Binding Words.RangeMax, Mode=TwoWay}" Minimum="1" Maximum="500"
+                                          SpinButtonPlacementMode="Compact" Width="{StaticResource ExpanderInputWidth}" MinWidth="{StaticResource ExpanderInputWidth}" />
+                        </ui:SettingsCard>
+                    </ui:SettingsExpander.Items>
+                </ui:SettingsExpander>
 
                 <TextBlock Style="{StaticResource GroupHeader}" Text="{DynamicResource flowlauncher_plugin_lorem_group_format}" />
                 <ui:SettingsCard Margin="{StaticResource CardSpacing}"
@@ -165,13 +233,32 @@
 
             <StackPanel x:Name="TitlePage" Visibility="Collapsed">
                 <TextBlock Style="{StaticResource FirstGroupHeader}" Text="{DynamicResource flowlauncher_plugin_lorem_group_defaults}" />
-                <ui:SettingsCard Margin="{StaticResource CardSpacing}"
-                                 Header="{DynamicResource flowlauncher_plugin_lorem_setting_title_words}"
-                                 Description="{DynamicResource flowlauncher_plugin_lorem_setting_default_desc}">
-                    <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE8DD;" /></ui:SettingsCard.HeaderIcon>
-                    <ui:NumberBox Value="{Binding Title.Words, Mode=TwoWay}" Minimum="1" Maximum="500"
-                                  SpinButtonPlacementMode="Compact" Width="{StaticResource InputWidth}" MinWidth="{StaticResource InputWidth}" />
-                </ui:SettingsCard>
+                <ui:SettingsExpander x:Name="TitleAmount" Margin="{StaticResource CardSpacing}"
+                                     Header="{DynamicResource flowlauncher_plugin_lorem_setting_title_words}"
+                                     Description="{DynamicResource flowlauncher_plugin_lorem_setting_default_desc}">
+                    <ui:SettingsExpander.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE8DD;" /></ui:SettingsExpander.HeaderIcon>
+                    <ComboBox x:Name="TitleAmountMode" SelectedValuePath="Tag" SelectedValue="{Binding Title.AmountMode}" Width="{StaticResource ExpanderInputWidth}" MinWidth="{StaticResource ExpanderInputWidth}">
+                        <ComboBoxItem Tag="{x:Static lorem:AmountMode.Fixed}" Content="{DynamicResource flowlauncher_plugin_lorem_amount_mode_fixed}" />
+                        <ComboBoxItem Tag="{x:Static lorem:AmountMode.Range}" Content="{DynamicResource flowlauncher_plugin_lorem_amount_mode_range}" />
+                    </ComboBox>
+                    <ui:SettingsExpander.Items>
+                        <ui:SettingsCard x:Name="TitleAmountFixed" Header="{DynamicResource flowlauncher_plugin_lorem_setting_amount}">
+                            <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE8EF;" /></ui:SettingsCard.HeaderIcon>
+                            <ui:NumberBox Value="{Binding Title.Words, Mode=TwoWay}" Minimum="1" Maximum="500"
+                                          SpinButtonPlacementMode="Compact" Width="{StaticResource ExpanderInputWidth}" MinWidth="{StaticResource ExpanderInputWidth}" />
+                        </ui:SettingsCard>
+                        <ui:SettingsCard x:Name="TitleAmountMin" Header="{DynamicResource flowlauncher_plugin_lorem_setting_range_min}">
+                            <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE738;" /></ui:SettingsCard.HeaderIcon>
+                            <ui:NumberBox Value="{Binding Title.RangeMin, Mode=TwoWay}" Minimum="1" Maximum="500"
+                                          SpinButtonPlacementMode="Compact" Width="{StaticResource ExpanderInputWidth}" MinWidth="{StaticResource ExpanderInputWidth}" />
+                        </ui:SettingsCard>
+                        <ui:SettingsCard x:Name="TitleAmountMax" Header="{DynamicResource flowlauncher_plugin_lorem_setting_range_max}">
+                            <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE710;" /></ui:SettingsCard.HeaderIcon>
+                            <ui:NumberBox Value="{Binding Title.RangeMax, Mode=TwoWay}" Minimum="1" Maximum="500"
+                                          SpinButtonPlacementMode="Compact" Width="{StaticResource ExpanderInputWidth}" MinWidth="{StaticResource ExpanderInputWidth}" />
+                        </ui:SettingsCard>
+                    </ui:SettingsExpander.Items>
+                </ui:SettingsExpander>
 
                 <TextBlock Style="{StaticResource GroupHeader}" Text="{DynamicResource flowlauncher_plugin_lorem_group_format}" />
                 <ui:SettingsCard

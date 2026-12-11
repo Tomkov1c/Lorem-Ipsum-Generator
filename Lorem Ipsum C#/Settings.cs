@@ -25,37 +25,100 @@ namespace Flow.Launcher.Plugin.LoremIpsumGenerator
         public static int Clamp(int value, int min = 1, int max = MaxAmount) => Math.Clamp(value, min, max);
     }
 
-    public class SentenceSettings
+    /// <summary>
+    /// The default amount of a type, used when no number is typed: either a fixed number, or a range from which a
+    /// random amount is picked every time.
+    /// </summary>
+    public abstract class AmountSettings
+    {
+        private int rangeMin;
+        private int rangeMax;
+
+        protected AmountSettings(int rangeMin, int rangeMax)
+        {
+            this.rangeMin = rangeMin;
+            this.rangeMax = rangeMax;
+        }
+
+        public AmountMode AmountMode { get; set; } = AmountMode.Fixed;
+
+        /// <summary>Smallest amount in <see cref="AmountMode.Range"/> mode.</summary>
+        public int RangeMin { get => rangeMin; set => rangeMin = Settings.Clamp(value); }
+
+        /// <summary>Largest amount in <see cref="AmountMode.Range"/> mode.</summary>
+        public int RangeMax { get => rangeMax; set => rangeMax = Settings.Clamp(value); }
+
+        /// <summary>The amount in <see cref="AmountMode.Fixed"/> mode.</summary>
+        protected abstract int FixedAmount { get; }
+
+        public AmountRange DefaultAmount() =>
+            AmountMode == AmountMode.Range ? new AmountRange(RangeMin, RangeMax) : new AmountRange(FixedAmount, FixedAmount);
+    }
+
+    /// <summary>An inclusive range of amounts; Min == Max for a fixed amount. The bounds may be given in either order.</summary>
+    public readonly record struct AmountRange
+    {
+        public AmountRange(int a, int b)
+        {
+            Min = Math.Min(a, b);
+            Max = Math.Max(a, b);
+        }
+
+        public int Min { get; }
+
+        public int Max { get; }
+
+        /// <summary>A random amount within the range, bounds included.</summary>
+        public int Pick(Random random) => Min == Max ? Min : random.Next(Min, Max + 1);
+    }
+
+    public class SentenceSettings : AmountSettings
     {
         private int words = 8;
 
-        /// <summary>Words in a sentence when no number is typed.</summary>
+        public SentenceSettings() : base(5, 12) { }
+
+        /// <summary>Words in a sentence when no number is typed (fixed mode).</summary>
         public int Words { get => words; set => words = Settings.Clamp(value); }
 
         public bool Commas { get; set; } = true;
 
         public PunctuationStyle Punctuation { get; set; } = PunctuationStyle.Mixed;
+
+        protected override int FixedAmount => Words;
     }
 
-    public class ParagraphSettings
+    public class ParagraphSettings : AmountSettings
     {
         public const int MaxCount = 10;
         public const int MaxWordsPerSentence = 100;
-        public const int MaxVariation = 50;
 
         private int sentences = 5;
         private int wordsPerSentence = 8;
-        private int variation = 2;
+        private int wordsMin = 6;
+        private int wordsMax = 10;
         private int count = 1;
 
-        /// <summary>Sentences in a paragraph when no number is typed.</summary>
+        public ParagraphSettings() : base(3, 7) { }
+
+        /// <summary>Sentences in a paragraph when no number is typed (fixed mode).</summary>
         public int Sentences { get => sentences; set => sentences = Settings.Clamp(value); }
 
-        /// <summary>Average words per sentence.</summary>
+        /// <summary>Length of the sentences: every sentence the same, or a random length per sentence.</summary>
+        public AmountMode WordsMode { get; set; } = AmountMode.Range;
+
+        /// <summary>Words in every sentence (fixed mode).</summary>
         public int WordsPerSentence { get => wordsPerSentence; set => wordsPerSentence = Settings.Clamp(value, max: MaxWordsPerSentence); }
 
-        /// <summary>Sentences are up to this many words shorter or longer than <see cref="WordsPerSentence"/>.</summary>
-        public int Variation { get => variation; set => variation = Settings.Clamp(value, min: 0, max: MaxVariation); }
+        /// <summary>Fewest words in a sentence (range mode).</summary>
+        public int WordsMin { get => wordsMin; set => wordsMin = Settings.Clamp(value, max: MaxWordsPerSentence); }
+
+        /// <summary>Most words in a sentence (range mode).</summary>
+        public int WordsMax { get => wordsMax; set => wordsMax = Settings.Clamp(value, max: MaxWordsPerSentence); }
+
+        /// <summary>The length each sentence picks its word count from.</summary>
+        public AmountRange SentenceLength() =>
+            WordsMode == AmountMode.Range ? new AmountRange(WordsMin, WordsMax) : new AmountRange(WordsPerSentence, WordsPerSentence);
 
         /// <summary>Number of paragraphs, separated by blank lines.</summary>
         public int Count { get => count; set => count = Settings.Clamp(value, max: MaxCount); }
@@ -66,28 +129,45 @@ namespace Flow.Launcher.Plugin.LoremIpsumGenerator
         public bool Commas { get; set; } = true;
 
         public PunctuationStyle Punctuation { get; set; } = PunctuationStyle.Mixed;
+
+        protected override int FixedAmount => Sentences;
     }
 
-    public class WordSettings
+    public class WordSettings : AmountSettings
     {
         private int count = 5;
 
-        /// <summary>Words generated when no number is typed.</summary>
+        public WordSettings() : base(3, 8) { }
+
+        /// <summary>Words generated when no number is typed (fixed mode).</summary>
         public int Count { get => count; set => count = Settings.Clamp(value); }
 
         public WordSeparator Separator { get; set; } = WordSeparator.Space;
 
         public TextCase Case { get; set; } = TextCase.Lower;
+
+        protected override int FixedAmount => Count;
     }
 
-    public class TitleSettings
+    public class TitleSettings : AmountSettings
     {
         private int words = 4;
 
-        /// <summary>Words in a title when no number is typed.</summary>
+        public TitleSettings() : base(2, 6) { }
+
+        /// <summary>Words in a title when no number is typed (fixed mode).</summary>
         public int Words { get => words; set => words = Settings.Clamp(value); }
 
         public TextCase Case { get; set; } = TextCase.Title;
+
+        protected override int FixedAmount => Words;
+    }
+
+    public enum AmountMode
+    {
+        Fixed,
+        /// <summary>A random amount between <see cref="AmountSettings.RangeMin"/> and <see cref="AmountSettings.RangeMax"/>.</summary>
+        Range
     }
 
     public enum PunctuationStyle

@@ -1,12 +1,14 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using System.Windows.Threading;
 using iNKORE.UI.WPF.Modern.Controls;
 
 namespace Flow.Launcher.Plugin.LoremIpsumGenerator.Views
@@ -17,12 +19,14 @@ namespace Flow.Launcher.Plugin.LoremIpsumGenerator.Views
     /// </summary>
     public partial class SettingsView : UserControl
     {
+        private readonly Settings settings;
         private readonly Action save;
-        private bool loaded;
+        private string lastSaved;
         private int selectedIndex = -1;
 
         public SettingsView(Settings settings, Action save)
         {
+            this.settings = settings;
             this.save = save;
             DataContext = settings;
             InitializeComponent();
@@ -33,19 +37,16 @@ namespace Flow.Launcher.Plugin.LoremIpsumGenerator.Views
                 {
                     case ComboBox combo:
                         combo.GetBindingExpression(Selector.SelectedValueProperty)?.UpdateTarget();
-                        combo.SelectionChanged += (_, _) => SaveIfLoaded();
+                        combo.SelectionChanged += (_, _) => SaveIfChanged();
                         break;
 
                     case NumberBox number:
-                        number.ValueChanged += (_, e) =>
-                        {
-                            if (!double.IsNaN(e.OldValue)) SaveIfLoaded();
-                        };
+                        number.ValueChanged += (_, _) => SaveIfChanged();
                         number.LostFocus += (_, _) => number.GetBindingExpression(NumberBox.ValueProperty)?.UpdateTarget();
                         break;
 
                     case ToggleSwitch toggle:
-                        toggle.Toggled += (_, _) => SaveIfLoaded();
+                        toggle.Toggled += (_, _) => SaveIfChanged();
                         break;
                 }
             }
@@ -62,14 +63,64 @@ namespace Flow.Launcher.Plugin.LoremIpsumGenerator.Views
 
             Navigation.SelectedItem = Navigation.MenuItems[0];
 
-            Loaded += (_, _) => loaded = true;
-            Unloaded += (_, _) => save();
+            foreach (string name in new[] { "Sentence", "Paragraph", "Words", "Title", "ParagraphWords" })
+                WireAmountMode(name);
+
+            lastSaved = Snapshot();
+            Unloaded += (_, _) => SaveIfChanged();
         }
 
-        private void SaveIfLoaded()
+        /// <summary>
+        /// Shows the <c>{name}AmountFixed</c> card in Fixed mode or the <c>{name}AmountMin</c>/<c>Max</c> cards in Range
+        /// mode, following the <c>{name}AmountMode</c> dropdown. If there is a <c>{name}Amount</c> expander, it is opened.
+        /// </summary>
+        /// <remarks>
+        /// The expander is opened the first time it is actually visible, after layout. Expanding it any earlier leaves its
+        /// items at zero height: IsExpanded="True" in XAML, on Loaded (which also fires on collapsed pages), or directly
+        /// in IsVisibleChanged.
+        /// </remarks>
+        private void WireAmountMode(string name)
         {
-            if (loaded) save();
+            if (FindName(name + "Amount") is SettingsExpander expander)
+            {
+                DependencyPropertyChangedEventHandler? expand = null;
+                expand = (_, _) =>
+                {
+                    if (!expander.IsVisible) return;
+                    expander.IsVisibleChanged -= expand;
+                    Dispatcher.BeginInvoke(() => expander.IsExpanded = true, DispatcherPriority.Loaded);
+                };
+                expander.IsVisibleChanged += expand;
+            }
+
+            var mode = (ComboBox)FindName(name + "AmountMode");
+            var cards = new[] { "Fixed", "Min", "Max" }.Select(part => (UIElement)FindName(name + "Amount" + part)).ToArray();
+
+            void Update()
+            {
+                bool range = Equals(mode.SelectedValue, AmountMode.Range);
+                cards[0].Visibility = range ? Visibility.Collapsed : Visibility.Visible;
+                cards[1].Visibility = cards[2].Visibility = range ? Visibility.Visible : Visibility.Collapsed;
+            }
+
+            mode.SelectionChanged += (_, _) => Update();
+            Update();
         }
+
+        /// <summary>
+        /// Saves only when a setting really changed. Editors also raise change events while their bindings initialise
+        /// (for example when a page or expander is shown for the first time); comparing snapshots ignores those.
+        /// </summary>
+        private void SaveIfChanged()
+        {
+            string current = Snapshot();
+            if (current == lastSaved) return;
+
+            lastSaved = current;
+            save();
+        }
+
+        private string Snapshot() => JsonSerializer.Serialize(settings);
 
         /// <summary>
         /// Shows the page named by the selected item's Tag and hides the others. The new page slides in from the side

@@ -65,14 +65,14 @@ namespace Flow.Launcher.Plugin.LoremIpsumGenerator.Generators
 
         /// <summary>
         /// <paramref name="paragraphCount"/> paragraphs of <paramref name="sentenceCount"/> sentences each,
-        /// separated by blank lines. Sentence lengths are <paramref name="wordsPerSentence"/> ± <paramref name="variation"/>.
+        /// separated by blank lines. Every sentence picks its own word count from <paramref name="wordsPerSentence"/>.
         /// </summary>
         /// <param name="limit">Stop once the text has at least this many characters (the result is then a prefix).</param>
         public static string Paragraphs(
-            int paragraphCount, int sentenceCount, int wordsPerSentence, int variation,
+            int paragraphCount, int sentenceCount, AmountRange wordsPerSentence,
             bool startWithOpening, bool commas, PunctuationStyle punctuation, Random random, int limit = int.MaxValue)
         {
-            var sb = new StringBuilder(Capacity((long)paragraphCount * sentenceCount * wordsPerSentence * 8, limit));
+            var sb = new StringBuilder(Capacity((long)paragraphCount * sentenceCount * wordsPerSentence.Max * 8, limit));
             var picker = new WordPicker(random);
 
             for (int p = 0; p < paragraphCount && sb.Length < limit; p++)
@@ -82,7 +82,7 @@ namespace Flow.Launcher.Plugin.LoremIpsumGenerator.Generators
                 for (int s = 0; s < sentenceCount && sb.Length < limit; s++)
                 {
                     if (s > 0) sb.Append(' ');
-                    int length = Vary(wordsPerSentence, variation, random);
+                    int length = wordsPerSentence.Pick(random);
                     AppendSentence(sb, length, ref picker, startWithOpening && p == 0 && s == 0, commas, punctuation);
                 }
             }
@@ -132,11 +132,6 @@ namespace Flow.Launcher.Plugin.LoremIpsumGenerator.Generators
                     < 92 => '?',
                     _ => '!'
                 };
-
-        private static int Vary(int length, int variation, Random random) =>
-            variation <= 0
-                ? length
-                : random.Next(Math.Max(1, length - variation), length + variation + 1);
 
         private static void AppendWord(StringBuilder sb, string word, TextCase textCase, bool isFirst)
         {
