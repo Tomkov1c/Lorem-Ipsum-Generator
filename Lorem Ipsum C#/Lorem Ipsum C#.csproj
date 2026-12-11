@@ -2,72 +2,39 @@
 
   <PropertyGroup>
     <TargetFramework>net7.0-windows</TargetFramework>
-    <AssemblyName>Flow.Launcher.Plugin.LoremIpsumGenerator</AssemblyName>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Flow.Launcher.Plugin.LoremIpsumGenerator2</AssemblyName>
+    <RootNamespace>Flow.Launcher.Plugin.LoremIpsumGenerator</RootNamespace>
     <PackageId>Flow.Launcher.Plugin.Lorem</PackageId>
-    <Authors>Odotocodot</Authors>
-    <PackageProjectUrl>https://github.com/Odotocodot/Flow.Launcher.Plugin.LoremIpsumGenerator</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/Odotocodot/Flow.Launcher.Plugin.LoremIpsumGenerator</RepositoryUrl>
+    <Authors>Tom Kliner</Authors>
+    <PackageProjectUrl>https://github.com/ansi-sudo/Lorem-Ipsum-Generator</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/ansi-sudo/Lorem-Ipsum-Generator</RepositoryUrl>
     <PackageTags>flow-launcher flow-plugin</PackageTags>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-    <UseWPF>true</UseWPF>
-    <UseWindowsForms>true</UseWindowsForms>
-    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <RootNamespace>Flow.Launcher.Plugin.LoremIpsumGenerator</RootNamespace> <!-- Required for bringing OneNote to front -->
   </PropertyGroup>
 
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
     <DebugSymbols>false</DebugSymbols>
     <DebugType>None</DebugType>
   </PropertyGroup>
 
   <ItemGroup>
-    <Content Include="plugin.json">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-  </ItemGroup>
-
-  <ItemGroup>
     <PackageReference Include="Flow.Launcher.Plugin" Version="4.4.0" />
-    <PackageReference Include="Humanizer.Core" Version="2.14.1" />
-    <PackageReference Include="ModernWpfUI" Version="0.9.6" />
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
-    <PackageReference Include="System.Drawing.Common" Version="8.0.10" />
+    <PackageReference Include="iNKORE.UI.WPF.Modern" Version="0.10.1" ExcludeAssets="runtime" />
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="Images\*.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
+    <EmbeddedResource Include="LoremWords.txt" LogicalName="LoremWords.txt" />
   </ItemGroup>
 
   <ItemGroup>
-    <None Remove="Views\Types\length.png" />
+    <Content Include="plugin.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Images\*.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Images\Icon8\Windows\*.png" CopyToOutputDirectory="PreserveNewest" />
+
+    <Page Remove="Languages\*.xaml" />
+    <Content Include="Languages\*.xaml" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Resource Include="Views\Types\length.png" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Compile Update="Properties\Settings.Designer.cs">
-      <DesignTimeSharedInput>True</DesignTimeSharedInput>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Settings.settings</DependentUpon>
-    </Compile>
-  </ItemGroup>
-
-  <ItemGroup>
-    <None Update="Properties\Settings.settings">
-      <Generator>SettingsSingleFileGenerator</Generator>
-      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
-    </None>
-  </ItemGroup>
-
-  <ItemGroup>
-    <EmbeddedResource Include="LoremWords.txt" />
-    <EmbeddedResource Include="Languages\en.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>en.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
-  </ItemGroup>
 </Project>

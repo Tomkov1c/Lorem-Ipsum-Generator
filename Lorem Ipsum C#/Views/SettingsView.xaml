@@ -1,0 +1,192 @@
+<UserControl x:Class="Flow.Launcher.Plugin.LoremIpsumGenerator.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:lorem="clr-namespace:Flow.Launcher.Plugin.LoremIpsumGenerator"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:ui="http://schemas.inkore.net/lib/ui/wpf/modern"
+             mc:Ignorable="d" d:DesignWidth="650">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/iNKORE.UI.WPF.Modern.Controls;component/Controls/Windows/NavigationView/NavigationView.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <SolidColorBrush x:Key="NavigationViewContentBackground" Color="Transparent" />
+            <SolidColorBrush x:Key="NavigationViewContentGridBorderBrush" Color="Transparent" />
+
+            <FontFamily x:Key="IconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+
+            <Style x:Key="GroupHeader" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Margin" Value="1,24,0,8" />
+            </Style>
+            <Style x:Key="FirstGroupHeader" TargetType="TextBlock" BasedOn="{StaticResource GroupHeader}">
+                <Setter Property="Margin" Value="1,4,0,8" />
+            </Style>
+
+            <Thickness x:Key="CardSpacing">0,0,0,4</Thickness>
+
+            <sys:Double x:Key="InputWidth">160</sys:Double>
+            <sys:Double x:Key="ExpanderInputWidth">132</sys:Double>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <ui:NavigationView x:Name="Navigation" PaneDisplayMode="Top" IsBackButtonVisible="Collapsed" IsSettingsVisible="False"
+                       SelectionChanged="NavigationSelectionChanged">
+        <ui:NavigationView.MenuItems>
+            <ui:NavigationViewItem Tag="SentencePage" Content="{DynamicResource flowlauncher_plugin_lorem_section_sentence}" />
+            <ui:NavigationViewItem Tag="ParagraphPage" Content="{DynamicResource flowlauncher_plugin_lorem_section_paragraph}" />
+            <ui:NavigationViewItem Tag="WordsPage" Content="{DynamicResource flowlauncher_plugin_lorem_section_words}" />
+            <ui:NavigationViewItem Tag="TitlePage" Content="{DynamicResource flowlauncher_plugin_lorem_section_title}" />
+        </ui:NavigationView.MenuItems>
+
+        <Grid Margin="16,12,16,16" ClipToBounds="True">
+
+            <StackPanel x:Name="SentencePage" Visibility="Collapsed">
+                <TextBlock Style="{StaticResource FirstGroupHeader}" Text="{DynamicResource flowlauncher_plugin_lorem_group_length}" />
+                <ui:SettingsCard Margin="{StaticResource CardSpacing}"
+                                 Header="{DynamicResource flowlauncher_plugin_lorem_setting_sentence_words}"
+                                 Description="{DynamicResource flowlauncher_plugin_lorem_setting_default_desc}">
+                    <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE8E4;" /></ui:SettingsCard.HeaderIcon>
+                    <ui:NumberBox Value="{Binding Sentence.Words, Mode=TwoWay}" Minimum="1" Maximum="500"
+                                  SpinButtonPlacementMode="Compact" Width="{StaticResource InputWidth}" MinWidth="{StaticResource InputWidth}" />
+                </ui:SettingsCard>
+
+                <TextBlock Style="{StaticResource GroupHeader}" Text="{DynamicResource flowlauncher_plugin_lorem_group_punctuation}" />
+                <ui:SettingsCard Margin="{StaticResource CardSpacing}"
+                                 Header="{DynamicResource flowlauncher_plugin_lorem_setting_commas}"
+                                 Description="{DynamicResource flowlauncher_plugin_lorem_setting_commas_desc}">
+                    <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE70F;" /></ui:SettingsCard.HeaderIcon>
+                    <ui:ToggleSwitch IsOn="{Binding Sentence.Commas, Mode=TwoWay}" />
+                </ui:SettingsCard>
+                <ui:SettingsCard
+                                 Header="{DynamicResource flowlauncher_plugin_lorem_setting_punctuation}"
+                                 Description="{DynamicResource flowlauncher_plugin_lorem_setting_punctuation_desc}">
+                    <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE897;" /></ui:SettingsCard.HeaderIcon>
+                    <ComboBox SelectedValuePath="Tag" SelectedValue="{Binding Sentence.Punctuation}" Width="{StaticResource InputWidth}" MinWidth="{StaticResource InputWidth}">
+                        <ComboBoxItem Tag="{x:Static lorem:PunctuationStyle.Mixed}" Content="{DynamicResource flowlauncher_plugin_lorem_punctuation_mixed}" />
+                        <ComboBoxItem Tag="{x:Static lorem:PunctuationStyle.PeriodsOnly}" Content="{DynamicResource flowlauncher_plugin_lorem_punctuation_periods}" />
+                    </ComboBox>
+                </ui:SettingsCard>
+            </StackPanel>
+
+            <StackPanel x:Name="ParagraphPage" Visibility="Collapsed">
+                <TextBlock Style="{StaticResource FirstGroupHeader}" Text="{DynamicResource flowlauncher_plugin_lorem_group_length}" />
+                <ui:SettingsCard Margin="{StaticResource CardSpacing}"
+                                 Header="{DynamicResource flowlauncher_plugin_lorem_setting_paragraph_sentences}"
+                                 Description="{DynamicResource flowlauncher_plugin_lorem_setting_default_desc}">
+                    <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE8FD;" /></ui:SettingsCard.HeaderIcon>
+                    <ui:NumberBox Value="{Binding Paragraph.Sentences, Mode=TwoWay}" Minimum="1" Maximum="500"
+                                  SpinButtonPlacementMode="Compact" Width="{StaticResource InputWidth}" MinWidth="{StaticResource InputWidth}" />
+                </ui:SettingsCard>
+                <ui:SettingsCard Margin="{StaticResource CardSpacing}"
+                                 Header="{DynamicResource flowlauncher_plugin_lorem_setting_paragraph_count}"
+                                 Description="{DynamicResource flowlauncher_plugin_lorem_setting_paragraph_count_desc}">
+                    <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE8A5;" /></ui:SettingsCard.HeaderIcon>
+                    <ui:NumberBox Value="{Binding Paragraph.Count, Mode=TwoWay}" Minimum="1" Maximum="10"
+                                  SpinButtonPlacementMode="Compact" Width="{StaticResource InputWidth}" MinWidth="{StaticResource InputWidth}" />
+                </ui:SettingsCard>
+                <ui:SettingsExpander Margin="{StaticResource CardSpacing}"
+                                     Header="{DynamicResource flowlauncher_plugin_lorem_setting_paragraph_words}"
+                                     Description="{DynamicResource flowlauncher_plugin_lorem_setting_paragraph_words_desc}">
+                    <ui:SettingsExpander.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE9E9;" /></ui:SettingsExpander.HeaderIcon>
+                    <ui:NumberBox Value="{Binding Paragraph.WordsPerSentence, Mode=TwoWay}" Minimum="1" Maximum="100"
+                                  SpinButtonPlacementMode="Compact" Width="{StaticResource ExpanderInputWidth}" MinWidth="{StaticResource ExpanderInputWidth}" />
+                    <ui:SettingsExpander.Items>
+                        <ui:SettingsCard Header="{DynamicResource flowlauncher_plugin_lorem_setting_paragraph_variation}"
+                                         Description="{DynamicResource flowlauncher_plugin_lorem_setting_paragraph_variation_desc}">
+                            <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE8CB;" /></ui:SettingsCard.HeaderIcon>
+                            <ui:NumberBox Value="{Binding Paragraph.Variation, Mode=TwoWay}" Minimum="0" Maximum="50"
+                                          SpinButtonPlacementMode="Compact" Width="{StaticResource ExpanderInputWidth}" MinWidth="{StaticResource ExpanderInputWidth}" />
+                        </ui:SettingsCard>
+                    </ui:SettingsExpander.Items>
+                </ui:SettingsExpander>
+
+                <TextBlock Style="{StaticResource GroupHeader}" Text="{DynamicResource flowlauncher_plugin_lorem_group_text}" />
+                <ui:SettingsCard Margin="{StaticResource CardSpacing}"
+                                 Header="{DynamicResource flowlauncher_plugin_lorem_setting_lorem_start}"
+                                 Description="{DynamicResource flowlauncher_plugin_lorem_setting_lorem_start_desc}">
+                    <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE8C1;" /></ui:SettingsCard.HeaderIcon>
+                    <ui:ToggleSwitch IsOn="{Binding Paragraph.StartWithLoremIpsum, Mode=TwoWay}" />
+                </ui:SettingsCard>
+                <ui:SettingsCard Margin="{StaticResource CardSpacing}"
+                                 Header="{DynamicResource flowlauncher_plugin_lorem_setting_commas}"
+                                 Description="{DynamicResource flowlauncher_plugin_lorem_setting_commas_desc}">
+                    <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE70F;" /></ui:SettingsCard.HeaderIcon>
+                    <ui:ToggleSwitch IsOn="{Binding Paragraph.Commas, Mode=TwoWay}" />
+                </ui:SettingsCard>
+                <ui:SettingsCard
+                                 Header="{DynamicResource flowlauncher_plugin_lorem_setting_punctuation}"
+                                 Description="{DynamicResource flowlauncher_plugin_lorem_setting_punctuation_desc}">
+                    <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE897;" /></ui:SettingsCard.HeaderIcon>
+                    <ComboBox SelectedValuePath="Tag" SelectedValue="{Binding Paragraph.Punctuation}" Width="{StaticResource InputWidth}" MinWidth="{StaticResource InputWidth}">
+                        <ComboBoxItem Tag="{x:Static lorem:PunctuationStyle.Mixed}" Content="{DynamicResource flowlauncher_plugin_lorem_punctuation_mixed}" />
+                        <ComboBoxItem Tag="{x:Static lorem:PunctuationStyle.PeriodsOnly}" Content="{DynamicResource flowlauncher_plugin_lorem_punctuation_periods}" />
+                    </ComboBox>
+                </ui:SettingsCard>
+            </StackPanel>
+
+            <StackPanel x:Name="WordsPage" Visibility="Collapsed">
+                <TextBlock Style="{StaticResource FirstGroupHeader}" Text="{DynamicResource flowlauncher_plugin_lorem_group_length}" />
+                <ui:SettingsCard Margin="{StaticResource CardSpacing}"
+                                 Header="{DynamicResource flowlauncher_plugin_lorem_setting_word_count}"
+                                 Description="{DynamicResource flowlauncher_plugin_lorem_setting_default_desc}">
+                    <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE8AC;" /></ui:SettingsCard.HeaderIcon>
+                    <ui:NumberBox Value="{Binding Words.Count, Mode=TwoWay}" Minimum="1" Maximum="500"
+                                  SpinButtonPlacementMode="Compact" Width="{StaticResource InputWidth}" MinWidth="{StaticResource InputWidth}" />
+                </ui:SettingsCard>
+
+                <TextBlock Style="{StaticResource GroupHeader}" Text="{DynamicResource flowlauncher_plugin_lorem_group_format}" />
+                <ui:SettingsCard Margin="{StaticResource CardSpacing}"
+                                 Header="{DynamicResource flowlauncher_plugin_lorem_setting_separator}"
+                                 Description="{DynamicResource flowlauncher_plugin_lorem_setting_separator_desc}">
+                    <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE7BC;" /></ui:SettingsCard.HeaderIcon>
+                    <ComboBox SelectedValuePath="Tag" SelectedValue="{Binding Words.Separator}" Width="{StaticResource InputWidth}" MinWidth="{StaticResource InputWidth}">
+                        <ComboBoxItem Tag="{x:Static lorem:WordSeparator.Space}" Content="{DynamicResource flowlauncher_plugin_lorem_separator_space}" />
+                        <ComboBoxItem Tag="{x:Static lorem:WordSeparator.Comma}" Content="{DynamicResource flowlauncher_plugin_lorem_separator_comma}" />
+                        <ComboBoxItem Tag="{x:Static lorem:WordSeparator.NewLine}" Content="{DynamicResource flowlauncher_plugin_lorem_separator_newline}" />
+                    </ComboBox>
+                </ui:SettingsCard>
+                <ui:SettingsCard
+                                 Header="{DynamicResource flowlauncher_plugin_lorem_setting_case}"
+                                 Description="{DynamicResource flowlauncher_plugin_lorem_setting_case_desc}">
+                    <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE8D2;" /></ui:SettingsCard.HeaderIcon>
+                    <ComboBox SelectedValuePath="Tag" SelectedValue="{Binding Words.Case}" Width="{StaticResource InputWidth}" MinWidth="{StaticResource InputWidth}">
+                        <ComboBoxItem Tag="{x:Static lorem:TextCase.Lower}" Content="{DynamicResource flowlauncher_plugin_lorem_case_lower}" />
+                        <ComboBoxItem Tag="{x:Static lorem:TextCase.Sentence}" Content="{DynamicResource flowlauncher_plugin_lorem_case_sentence}" />
+                        <ComboBoxItem Tag="{x:Static lorem:TextCase.Title}" Content="{DynamicResource flowlauncher_plugin_lorem_case_title}" />
+                        <ComboBoxItem Tag="{x:Static lorem:TextCase.Upper}" Content="{DynamicResource flowlauncher_plugin_lorem_case_upper}" />
+                    </ComboBox>
+                </ui:SettingsCard>
+            </StackPanel>
+
+            <StackPanel x:Name="TitlePage" Visibility="Collapsed">
+                <TextBlock Style="{StaticResource FirstGroupHeader}" Text="{DynamicResource flowlauncher_plugin_lorem_group_length}" />
+                <ui:SettingsCard Margin="{StaticResource CardSpacing}"
+                                 Header="{DynamicResource flowlauncher_plugin_lorem_setting_title_words}"
+                                 Description="{DynamicResource flowlauncher_plugin_lorem_setting_default_desc}">
+                    <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE8DD;" /></ui:SettingsCard.HeaderIcon>
+                    <ui:NumberBox Value="{Binding Title.Words, Mode=TwoWay}" Minimum="1" Maximum="500"
+                                  SpinButtonPlacementMode="Compact" Width="{StaticResource InputWidth}" MinWidth="{StaticResource InputWidth}" />
+                </ui:SettingsCard>
+
+                <TextBlock Style="{StaticResource GroupHeader}" Text="{DynamicResource flowlauncher_plugin_lorem_group_format}" />
+                <ui:SettingsCard
+                                 Header="{DynamicResource flowlauncher_plugin_lorem_setting_case}"
+                                 Description="{DynamicResource flowlauncher_plugin_lorem_setting_case_desc}">
+                    <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE8D2;" /></ui:SettingsCard.HeaderIcon>
+                    <ComboBox SelectedValuePath="Tag" SelectedValue="{Binding Title.Case}" Width="{StaticResource InputWidth}" MinWidth="{StaticResource InputWidth}">
+                        <ComboBoxItem Tag="{x:Static lorem:TextCase.Lower}" Content="{DynamicResource flowlauncher_plugin_lorem_case_lower}" />
+                        <ComboBoxItem Tag="{x:Static lorem:TextCase.Sentence}" Content="{DynamicResource flowlauncher_plugin_lorem_case_sentence}" />
+                        <ComboBoxItem Tag="{x:Static lorem:TextCase.Title}" Content="{DynamicResource flowlauncher_plugin_lorem_case_title}" />
+                        <ComboBoxItem Tag="{x:Static lorem:TextCase.Upper}" Content="{DynamicResource flowlauncher_plugin_lorem_case_upper}" />
+                    </ComboBox>
+                </ui:SettingsCard>
+            </StackPanel>
+        </Grid>
+    </ui:NavigationView>
+</UserControl>

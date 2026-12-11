@@ -3,34 +3,50 @@
 
 # Lorem Ipsum Generator
 
-Generate Lorem Ipsum paragraphs / words / sentences from Flow Launcher.
+Generate Lorem Ipsum paragraphs, sentences, words and titles from [Flow Launcher](https://www.flowlauncher.com/). The text is copied to your clipboard.
 
-Simply type `lorem` to start. Select what you want to generate. Add a number to specify the amount of ___ generated *(optional)*.
+When I design I usually use Lorem Ipsum because I'm too lazy to write something myself. I usually go on a Lorem Ipsum generator I find on google, I wanted to remove the extra step, so I made this plugin that I could use from Flow Launcher.
 
-When I design I usually use Lorem Ipsum because I'm too lazy to write something myself. I usually go on a Lorem Ipsum generator I find on google, I wanted to remove the extra step, so I made this plugin that I could use from Flow Launcher. 
+## Usage
 
+Type `lorem` to see every type with a preview. Press <kbd>Enter</kbd> (or <kbd>Ctrl</kbd>+<kbd>C</kbd>) to copy the previewed text.
 
-## Features
+| Query | Generates |
+|---|---|
+| `lorem s` / `lorem s 12` | A sentence (with 12 words) |
+| `lorem p` / `lorem p 3` | A paragraph (with 3 sentences) |
+| `lorem w` / `lorem w 5` | A string of words (5 words) |
+| `lorem t` / `lorem t 4` | A Title Cased Headline (4 words) |
+| `lorem 10` | Every type, with 10 as the amount |
 
-* Generate Words (custom amount of them in a string)
-* Generate a Paragraph (custom amount of sentences in it)
-* Generate a Sentence (custom amount of words in it)
-* Generate a Title (custom amount of words in it)
+- You can type the type's full name or any prefix of it (`sent`, `paragraph`).
+- The space before the number is optional (`lorem s12`).
+- Amounts range from 1 to 500.
 
-<br>
-    
-## How to install:
-Type this in the flow launcher and press enter.
+## Settings
+
+Open Flow Launcher settings → Plugins → Lorem Ipsum Generator. Each type has its own section:
+
+| Type | Settings |
+|---|---|
+| Sentence | Words per sentence, commas, sentence endings (mixed `. ? !` or periods only) |
+| Paragraph | Sentences per paragraph, words per sentence, length variation, number of paragraphs, start with "Lorem ipsum", commas, sentence endings |
+| Words | Word count, separator (space, comma, new line), capitalization |
+| Title | Words per title, capitalization (lowercase, Sentence case, Title Case, UPPERCASE) |
+
+The number you type in a query overrides the default amount. For paragraphs, that number is the sentences per paragraph.
+
+## How to install
+Type this in Flow Launcher and press enter.
 ```
 pm install lorem
 ```
 
-## Planed Features
+## Planned Features
 
-- [x] Setting default range / amount ...
-- [ ] Subtype settings
-- [ ] Legth range and precision
-- [ ] Type specific settings
+- [x] Setting default range / amount
+- [x] Type specific settings
+- [ ] Length range and precision
 - [ ] More types that can be generated
 
 # Credits

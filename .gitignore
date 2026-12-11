@@ -3,7 +3,11 @@ obj/
 
 .idea/
 .vs/
+.agents/
+.zed/
+
 
 *Tom-Laptop
 *Tom-PC
 debug.log
+*.user

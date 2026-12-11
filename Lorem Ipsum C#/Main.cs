@@ -1,259 +1,146 @@
 using System;
 using System.Collections.Generic;
-using System.Threading;
-using System.Threading.Tasks;
+using System.Globalization;
+using System.Linq;
+using System.Text.RegularExpressions;
 using System.Windows.Controls;
-using System.Windows;
-using Flow.Launcher.Plugin.LoremIpsumGenerator.Classes;
 using Flow.Launcher.Plugin.LoremIpsumGenerator.Views;
-using Flow.Launcher.Plugin;
-using System.Configuration;
-using Humanizer.Configuration;
-using Newtonsoft.Json;
-using System.IO;
-using Flow.Launcher.Plugin.SharedCommands;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.Rebar;
 
 namespace Flow.Launcher.Plugin.LoremIpsumGenerator
 {
-    public class MyFlowPlugin : IPlugin, ISettingProvider
+    public class Main : IPlugin, IPluginI18n, ISettingProvider
     {
-        string settingFullPath;
-        string num;
-        int amount;
+        /// <summary>Prefix of every translation key in Languages/*.xaml (keys are global in Flow Launcher).</summary>
+        internal const string KeyPrefix = "flowlauncher_plugin_lorem_";
 
-        public Func<ActionContext, bool> Action { get; set; }
-        private PluginInitContext context;
-        private Settings settings;
+        private const int PreviewLength = 160;
+        private const int ToolTipLength = 1000;
 
-        string[] loremIpsumWords = LoremWords.Words;
+        /// <summary>
+        /// While typing, text is only generated up to this many characters (~3,000 words). Anything shorter is
+        /// complete; longer results keep just the preview and are generated in full when chosen.
+        /// </summary>
+        private const int EagerLimit = 20_000;
+
+        /// <summary>
+        /// "", "s", "sentence", "s 12", "s12", "12" – an optional type prefix followed by an optional number.
+        /// </summary>
+        private static readonly Regex QueryPattern = new(
+            @"^(?<type>[a-z]*)\s*(?<amount>\d+)?$",
+            RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+        private PluginInitContext context = null!;
+        private Settings settings = null!;
 
         public void Init(PluginInitContext context)
         {
             this.context = context;
-            settingFullPath = Path.Combine(context.CurrentPluginMetadata.PluginDirectory, "lorem-settings.json");
-
-            if (!settingFullPath.FileExists())
-            {
-                using (File.Create(settingFullPath)) { }
-
-                Settings defaultSettings = new Settings();
-                defaultSettings.Sentence.Length = defaultSettings.Sentence.defaultLenghth();
-                defaultSettings.Paragraph.Length = defaultSettings.Paragraph.defaultLenghth();
-                defaultSettings.Word.Length = defaultSettings.Word.defaultLenghth();
-                defaultSettings.Title.Length = defaultSettings.Title.defaultLenghth();
-
-
-                string json = JsonConvert.SerializeObject(defaultSettings, Formatting.Indented);
-                File.WriteAllText(settingFullPath, json);
-            }
-            else
-            {
-                this.settings = JsonConvert.DeserializeObject<Settings>(File.ReadAllText(settingFullPath));
-            }
-
+            settings = context.API.LoadSettingJsonStorage<Settings>();
         }
 
         public List<Result> Query(Query query)
         {
-            List<Result> results = new List<Result>();
-            this.settings = JsonConvert.DeserializeObject<Settings>(File.ReadAllText(settingFullPath));
-            results.Clear();
-            num = "";
+            Match match = QueryPattern.Match(query.Search.Trim());
+            if (!match.Success)
+                return new List<Result> { ErrorResult() };
 
-			string afterKeyword = query.Search.ToLower();
+            string typeToken = match.Groups["type"].Value;
+            int? amount = ParseAmount(match.Groups["amount"]);
 
-            foreach (char c in afterKeyword)
+            var types = LoremType.All
+                .Where(t => t.Name.StartsWith(typeToken, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+
+            if (types.Count == 0)
+                return new List<Result> { ErrorResult() };
+
+            return types
+                .Select((type, index) => CreateResult(type, amount, score: types.Count - index))
+                .ToList();
+        }
+
+        /// <param name="typedAmount">The number from the query, or null to use the type's default from settings.</param>
+        private Result CreateResult(LoremType type, int? typedAmount, int score)
+        {
+            int amount = typedAmount ?? type.DefaultAmount(settings);
+
+            int seed = Random.Shared.Next();
+            string text = type.Generate(amount, settings, new Random(seed), EagerLimit);
+            bool complete = text.Length < EagerLimit;
+            int blocks = type.Blocks?.Invoke(settings) ?? 1;
+
+            Func<string> fullText = complete
+                ? () => text
+                : () => type.Generate(amount, settings, new Random(seed), int.MaxValue);
+
+            return new Result
             {
-                if (char.IsDigit(c) || char.IsUpper(c))
+                Title = ResultTitle(type, typedAmount, blocks),
+                SubTitle = Preview(text),
+                TitleToolTip = Translate($"{type.Name}_hint"),
+                SubTitleToolTip = text.Length > PreviewLength ? Shorten(text, ToolTipLength) : null,
+                IcoPath = type.Icon,
+                CopyText = complete ? text : null,
+                Score = score,
+                Action = _ =>
                 {
-                    num += c;
+                    context.API.CopyToClipboard(fullText(), directCopy: true, showDefaultNotification: false);
+                    return true;
                 }
-            }
-            QueryText queryText = new QueryText();
-
-            if (afterKeyword != "" && afterKeyword != " ")
-            {
-                if (afterKeyword[0] == 'p')
-                {
-                    results.Add(new Result
-                    {
-                        Title = num == "" ? queryText.Paragraph.Title : queryText.Paragraph.Custom.Title.combine(num),
-                        SubTitle = num == "" ? queryText.Paragraph.Subtitle : queryText.Paragraph.Custom.Subtitle.combine(num),
-                        IcoPath = queryText.Paragraph.Icon,
-                        Action = clipboardParagraph
-                    });
-                }
-                else if (afterKeyword[0] == 's')
-                {
-                    results.Add(new Result
-                    {
-                        Title = num == "" ? queryText.Sentence.Title : queryText.Sentence.Custom.Title.combine(num),
-                        SubTitle = num == "" ? queryText.Sentence.Subtitle : queryText.Sentence.Custom.Subtitle.combine(num),
-                        IcoPath = queryText.Sentence.Icon, Action = clipboardSentence
-                    });
-
-                }
-                else if(afterKeyword[0] == 'w')
-                {
-                    results.Add(new Result
-                    {
-                        Title = num == "" ? queryText.Word.Title : queryText.Word.Custom.Title.combine(num),
-                        SubTitle = num == "" ? queryText.Word.Subtitle : queryText.Word.Custom.Subtitle.combine(num),
-                        IcoPath = queryText.Word.Icon, Action = clipboardWord
-                    });
-                }
-                else if(afterKeyword[0] == 't')
-                {
-                    results.Add(new Result
-                    {
-                        Title = num == "" ? queryText.Title.Title : queryText.Title.Custom.Title.combine(num),
-                        SubTitle = num == "" ? queryText.Title.Subtitle : queryText.Title.Custom.Subtitle.combine(num),
-                        IcoPath = queryText.Title.Icon, Action = clipboardTitle
-                    });
-                }
-                else
-                {
-                    results.Add(new Result { Title = queryText.Error.Title, SubTitle = queryText.Error.Subtitle, IcoPath = queryText.Error.Icon});
-                }
-
-            }else
-            {
-                results.Add(new Result { Title = queryText.Sentence.Title, SubTitle = queryText.Sentence.Subtitle, IcoPath = queryText.Sentence.Icon, Action = clipboardSentence });
-                results.Add(new Result { Title = queryText.Paragraph.Title, SubTitle = queryText.Paragraph.Subtitle, IcoPath = queryText.Paragraph.Icon, Action = clipboardParagraph });
-                results.Add(new Result { Title = queryText.Word.Title, SubTitle = queryText.Word.Subtitle, IcoPath = queryText.Word.Icon, Action = clipboardWord });
-                results.Add(new Result { Title = queryText.Title.Title, SubTitle = queryText.Title.Subtitle, IcoPath = queryText.Title.Icon, Action = clipboardTitle });
-            }
-
-            amount = (!string.IsNullOrWhiteSpace(num)) ? Convert.ToInt32(num) : 0;
-            return results;
+            };
         }
-        public bool clipboardSentence(ActionContext context)
+
+        /// <summary>
+        /// Just the type ("Sentence", "3 paragraphs") by default; once a number is typed, the amount is added
+        /// ("Sentence with 12 words"). See the key comment in Languages/en.xaml.
+        /// </summary>
+        private string ResultTitle(LoremType type, int? typedAmount, int blocks)
         {
-            string output = genSentence(amount);
-            Clipboard.SetText(output);
-            return true;
+            string key = type.Name + "_title";
+            if (blocks > 1) key += "_multi";
+            if (typedAmount is { } n) key += n == 1 ? "_amount_one" : "_amount";
+
+            return string.Format(CultureInfo.CurrentCulture, Translate(key), typedAmount ?? 0, blocks);
         }
-        public bool clipboardParagraph(ActionContext context)
+
+        private Result ErrorResult() => new()
         {
-            string output = "";
-            amount = amount == 0 ? this.settings.Paragraph.Length : amount;
-            for (int i = 0; i < amount; i++)
-            {
-                output += genSentence(this.settings.Sentence.Length) + " ";
-            }
-            // Settings Idea: output += "\n";
-            //                seperate sentence settings
-            Clipboard.SetText(output);
-            return true;
-        }
-        public bool clipboardWord(ActionContext context)
+            Title = Translate("error_title"),
+            SubTitle = Translate("error_subtitle"),
+            IcoPath = LoremType.ErrorIcon
+        };
+
+        private static int? ParseAmount(Group group)
         {
-
-            string output = "";
-            amount = amount == 0 ? 1 : amount;
-            for (int i = 0; i < amount; i++)
-            {
-                output += genWord() + (i != amount - 1 ? " " : null );
-            }
-
-            Clipboard.SetText(output);
-            return true;
+            if (!group.Success) return null;
+            return int.TryParse(group.Value, NumberStyles.None, CultureInfo.InvariantCulture, out int value)
+                ? Settings.Clamp(value)
+                : Settings.MaxAmount;
         }
-        public bool clipboardTitle(ActionContext context)
+
+        /// <summary>Single-line preview: paragraph breaks become " ¶ ", other line breaks become spaces.</summary>
+        private static string Preview(string text)
         {
-            string output = genTitle(amount);
-            Clipboard.SetText(output);
-            return true;
+            string head = text.Length > PreviewLength * 4 ? text.Substring(0, PreviewLength * 4) : text;
+            string line = head.Contains('\n')
+                ? head.Replace(Environment.NewLine + Environment.NewLine, " ¶ ").Replace(Environment.NewLine, " ")
+                : head;
+
+            return Shorten(line, PreviewLength);
         }
 
+        private static string Shorten(string text, int maxLength) =>
+            text.Length <= maxLength ? text : string.Concat(text.AsSpan(0, maxLength).TrimEnd(), "…");
 
+        private string Translate(string key) => context.API.GetTranslation(KeyPrefix + key);
 
+        public string GetTranslatedPluginTitle() => Translate("plugin_name");
 
-        public string genSentence(int length)
-        {
-            string output = "";
-            string temp = "";
-            output = genWord();
-            string privWord = " ";
-            Random rng = new Random();
+        public string GetTranslatedPluginDescription() => Translate("plugin_description");
 
-            length = (length == 0) ? this.settings.Sentence.Length : length;
+        public void OnCultureInfoChanged(CultureInfo newCulture) { }
 
-            for (int i = 0; i < length; i++)
-            {
-                int needsComma = rng.Next(10);
-                temp = genWord();
-
-                if ((temp == privWord) || (temp.Length == privWord.Length) || (temp[0] == privWord[0]))
-                {
-                    i--;
-                    continue;
-                }
-
-                output += temp;
-                privWord = temp;
-
-                if (i != (length - 1))
-                {
-                    output += (needsComma >= 7) ? ", " : " ";
-                }
-
-            }
-
-            int whichEndMark = rng.Next(1, 11);
-            if (whichEndMark <= 7) { output += "."; }
-            else if (whichEndMark <= 9) { output += "!"; }
-            else { output += "?"; }
-
-            output = char.ToUpper(output[0]) + output.Substring(1);
-            return output;
-        }
-        public string genWord()
-        {
-            Random rng = new Random();
-            int rand = rng.Next(loremIpsumWords.Length);
-
-            return loremIpsumWords[rand];
-        }
-        public string genTitle(int length)
-        {
-            string output = "";
-            string temp = "";
-            output = genWord();
-            string privWord = " ";
-            Random rng = new Random();
-
-            length = (length == 0) ? this.settings.Title.Length : length;
-
-            for (int i = 0; i < length; i++)
-            {
-                int needsComma = rng.Next(10);
-                temp = genWord();
-
-                if ((temp == privWord) || (temp.Length == privWord.Length) || (temp[0] == privWord[0]))
-                {
-                    i--;
-                    continue;
-                }
-
-                output += temp;
-                privWord = temp;
-
-                if (i != (length - 1))
-                {
-                    output += " ";
-                }
-
-            }
-
-            output = char.ToUpper(output[0]) + output.Substring(1);
-            return output;
-        }
-
-        public Control CreateSettingPanel()
-        {
-            return new PluginSettings(context);
-        }
+        public Control CreateSettingPanel() =>
+            new SettingsView(settings, () => context.API.SaveSettingJsonStorage<Settings>());
     }
 }

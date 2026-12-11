@@ -1,0 +1,78 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:system="clr-namespace:System;assembly=mscorlib">
+
+    <system:String x:Key="flowlauncher_plugin_lorem_plugin_name">Lorem Ipsum Generator</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_plugin_description">Generates Lorem Ipsum and copies it to your clipboard.</system:String>
+
+    <system:String x:Key="flowlauncher_plugin_lorem_sentence_title">Sentence</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_sentence_title_amount">Sentence with {0} words</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_sentence_title_amount_one">Sentence with {0} word</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_sentence_hint">Add a number to set the amount of words, e.g. "s 12"</system:String>
+
+    <system:String x:Key="flowlauncher_plugin_lorem_paragraph_title">Paragraph</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_paragraph_title_amount">Paragraph with {0} sentences</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_paragraph_title_amount_one">Paragraph with {0} sentence</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_paragraph_title_multi">{1} paragraphs</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_paragraph_title_multi_amount">{1} paragraphs with {0} sentences each</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_paragraph_title_multi_amount_one">{1} paragraphs with {0} sentence each</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_paragraph_hint">Add a number to set the amount of sentences, e.g. "p 3"</system:String>
+
+    <system:String x:Key="flowlauncher_plugin_lorem_words_title">Words</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_words_title_amount">{0} words</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_words_title_amount_one">{0} word</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_words_hint">Add a number to set the amount of words, e.g. "w 5"</system:String>
+
+    <system:String x:Key="flowlauncher_plugin_lorem_title_title">Title</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_title_title_amount">Title with {0} words</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_title_title_amount_one">Title with {0} word</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_title_hint">Add a number to set the amount of words, e.g. "t 4"</system:String>
+
+    <system:String x:Key="flowlauncher_plugin_lorem_error_title">Incorrect query</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_error_subtitle">Type s (sentence), p (paragraph), w (words) or t (title), optionally followed by a number.</system:String>
+
+    <system:String x:Key="flowlauncher_plugin_lorem_group_length">Length</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_group_punctuation">Punctuation</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_group_text">Text</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_group_format">Format</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_setting_default_desc">Used when you don't type a number.</system:String>
+
+    <system:String x:Key="flowlauncher_plugin_lorem_section_sentence">Sentence</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_section_paragraph">Paragraph</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_section_words">Words</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_section_title">Title</system:String>
+
+    <system:String x:Key="flowlauncher_plugin_lorem_setting_sentence_words">Words per sentence</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_setting_commas">Commas</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_setting_commas_desc">Randomly add commas inside sentences.</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_setting_punctuation">Sentence endings</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_setting_punctuation_desc">How sentences end.</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_punctuation_mixed">Mixed ( . ? ! )</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_punctuation_periods">Periods only</system:String>
+
+    <system:String x:Key="flowlauncher_plugin_lorem_setting_paragraph_sentences">Sentences per paragraph</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_setting_paragraph_words">Words per sentence</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_setting_paragraph_words_desc">Average sentence length (1–100).</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_setting_paragraph_variation">Length variation</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_setting_paragraph_variation_desc">Sentences can be up to this many words shorter or longer. 0 makes them all the same length.</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_setting_paragraph_count">Paragraphs</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_setting_paragraph_count_desc">How many paragraphs to generate (1–10), separated by blank lines.</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_setting_lorem_start">Start with "Lorem ipsum"</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_setting_lorem_start_desc">The first paragraph starts with "Lorem ipsum dolor sit amet, …".</system:String>
+
+    <system:String x:Key="flowlauncher_plugin_lorem_setting_word_count">Word count</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_setting_separator">Separator</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_setting_separator_desc">What goes between the words.</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_separator_space">Space</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_separator_comma">Comma</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_separator_newline">New line</system:String>
+
+    <system:String x:Key="flowlauncher_plugin_lorem_setting_title_words">Words per title</system:String>
+
+    <system:String x:Key="flowlauncher_plugin_lorem_setting_case">Capitalization</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_setting_case_desc">How the words are capitalized.</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_case_lower">lowercase</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_case_sentence">Sentence case</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_case_title">Title Case</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_case_upper">UPPERCASE</system:String>
+</ResourceDictionary>

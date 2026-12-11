@@ -17,64 +17,52 @@ jobs:
   build:
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.pull_request.merged }}
     runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
         with:
-          submodules: true
+          ref: main
+
       - name: Setup .NET
-        uses: actions/setup-dotnet@v3
+        uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 7.0.x
-      - name: Get version
-        id: version
-        uses: notiz-dev/github-action-json-property@release
-        with:
-          path: 'Lorem Ipsum C#/plugin.json'
-          prop_path: 'Version'
-      - run: echo ${{steps.version.outputs.prop}}
-      - name: Set release title
-        id: title
-        run: |
-          $version = "${{ steps.version.outputs.prop }}"
-          $note = "${{ github.event.inputs.release_note }}"
-          if ($note -ne "") {
-            echo "title=$version - $note" >> $env:GITHUB_OUTPUT
-          } else {
-            echo "title=$version" >> $env:GITHUB_OUTPUT
-          }
-        shell: pwsh
-      - name: Restore dependencies
-        run: dotnet restore
-      - name: Build
-        run: |
-          cd "Lorem Ipsum C#"
-          dotnet publish -c Release -r win-x64 --no-self-contained "Lorem Ipsum C#.csproj"
-          7z a -tzip "Flow.Launcher.Plugin.LoremIpsumGenerator.zip" "./bin/Release/net7.0/win-x64/publish/*"
-      - name: Read changelog
-        id: changelog
-        run: |
-          $content = Get-Content -Path ".github/CHANGELOG.md" -Raw
-          $content = $content -replace "`r`n", "`n"
-          $escaped = $content -replace '%', '%25' -replace "`n", '%0A' -replace "`r", '%0D'
-          echo "::set-output name=body::$escaped"
-        shell: pwsh
-      - name: Publish
-        uses: softprops/action-gh-release@v1
-        with:
-          files: "Lorem Ipsum C#/Flow.Launcher.Plugin.LoremIpsumGenerator.zip"
-          tag_name: "v${{steps.version.outputs.prop}}"
-          name: ${{ steps.title.outputs.title }}
-          body: ${{ steps.changelog.outputs.body }}
+          dotnet-version: 8.0.x
+
+      - name: Read version and release title
+        id: meta
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_NOTE: ${{ github.event.inputs.release_note }}
+        run: |
+          $version = (Get-Content -Raw "Lorem Ipsum C#/plugin.json" | ConvertFrom-Json).Version
+          $title = if ($env:RELEASE_NOTE) { "$version - $env:RELEASE_NOTE" } else { $version }
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "title=$title" >> $env:GITHUB_OUTPUT
+
+      - name: Build
+        working-directory: Lorem Ipsum C#
+        run: |
+          dotnet publish "Lorem Ipsum C#.csproj" -c Release -r win-x64 --no-self-contained -o publish
+          Compress-Archive -Path "publish/*" -DestinationPath "Flow.Launcher.Plugin.LoremIpsumGenerator.zip"
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Lorem Ipsum C#/Flow.Launcher.Plugin.LoremIpsumGenerator.zip
+          tag_name: v${{ steps.meta.outputs.version }}
+          name: ${{ steps.meta.outputs.title }}
+          body_path: .github/CHANGELOG.md
+
       - name: Clear changelog
         run: |
           Clear-Content -Path ".github/CHANGELOG.md"
-        shell: pwsh
-      - name: Commit cleared changelog
-        run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add .github/CHANGELOG.md
-          git commit -m "Chore: clear CHANGELOG.md after release"
-          git push
+          git diff --cached --quiet
+          if ($LASTEXITCODE -ne 0) {
+            git commit -m "Chore: clear CHANGELOG.md after release"
+            git push
+          }
+          exit 0
