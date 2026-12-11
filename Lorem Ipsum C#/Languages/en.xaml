@@ -66,6 +66,11 @@
     <system:String x:Key="flowlauncher_plugin_lorem_setting_lorem_start_desc">The first paragraph starts with "Lorem ipsum dolor sit amet, …".</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_setting_paragraph_sentence_options">Sentences</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_setting_paragraph_sentence_options_desc">Length and punctuation of the sentences in each paragraph.</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_setting_paragraph_link">Use Sentence settings</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_setting_paragraph_link_desc">Sentences in paragraphs use the length, commas and endings from the Sentence tab.</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_setting_paragraph_linked">Sentence settings</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_setting_paragraph_linked_desc">Change them on the Sentence tab.</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_setting_paragraph_linked_open">Open</system:String>
 
     <system:String x:Key="flowlauncher_plugin_lorem_setting_word_count">Word count</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_setting_separator">Separator</system:String>

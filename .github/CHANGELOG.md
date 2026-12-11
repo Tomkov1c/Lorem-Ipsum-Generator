@@ -6,7 +6,7 @@
 - Titles are now Title Cased.
 - **Words** now generates a string of N words (it used to return a single word).
 - Paragraphs can start with the classic "Lorem ipsum dolor sit amet, …" (on by default), and you can generate several paragraphs at once.
-- Sentence lengths inside a paragraph vary naturally: each sentence picks a random length within a range you set (or use a fixed length).
+- Sentence lengths inside a paragraph vary naturally: each sentence picks a random length within a range you set (or use a fixed length). Paragraphs can also reuse the Sentence settings ("Use Sentence settings").
 - Ctrl+C on a result copies the text too (for very large results over ~20,000 characters, Ctrl+C copies the preview; Enter copies everything).
 - Redesigned settings: every type has its own section — default amounts, commas, sentence endings, paragraph count, sentence length (fixed or range), word separator (space, comma, new line) and capitalization (lowercase, Sentence case, Title Case, UPPERCASE).
 

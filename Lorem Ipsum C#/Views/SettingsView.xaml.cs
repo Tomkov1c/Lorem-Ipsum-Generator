@@ -63,8 +63,10 @@ namespace Flow.Launcher.Plugin.LoremIpsumGenerator.Views
 
             Navigation.SelectedItem = Navigation.MenuItems[0];
 
-            foreach (string name in new[] { "Sentence", "Paragraph", "Words", "Title", "ParagraphWords" })
+            foreach (string name in new[] { "Sentence", "Paragraph", "Words", "Title" })
                 WireAmountMode(name);
+
+            WireSentenceLink(settings.Paragraph.UseSentenceSettings);
 
             lastSaved = Snapshot();
             Unloaded += (_, _) => SaveIfChanged();
@@ -79,7 +81,9 @@ namespace Flow.Launcher.Plugin.LoremIpsumGenerator.Views
         /// items at zero height: IsExpanded="True" in XAML, on Loaded (which also fires on collapsed pages), or directly
         /// in IsVisibleChanged.
         /// </remarks>
-        private void WireAmountMode(string name)
+        /// <param name="hidden">When this returns true, all three cards are hidden regardless of the mode.</param>
+        /// <returns>Re-applies the visibility; call it when <paramref name="hidden"/> changes.</returns>
+        private Action WireAmountMode(string name, Func<bool>? hidden = null)
         {
             if (FindName(name + "Amount") is SettingsExpander expander)
             {
@@ -98,12 +102,41 @@ namespace Flow.Launcher.Plugin.LoremIpsumGenerator.Views
 
             void Update()
             {
+                bool shown = hidden?.Invoke() != true;
                 bool range = Equals(mode.SelectedValue, AmountMode.Range);
-                cards[0].Visibility = range ? Visibility.Collapsed : Visibility.Visible;
-                cards[1].Visibility = cards[2].Visibility = range ? Visibility.Visible : Visibility.Collapsed;
+                cards[0].Visibility = shown && !range ? Visibility.Visible : Visibility.Collapsed;
+                cards[1].Visibility = cards[2].Visibility = shown && range ? Visibility.Visible : Visibility.Collapsed;
             }
 
             mode.SelectionChanged += (_, _) => Update();
+            Update();
+            return Update;
+        }
+
+        /// <summary>
+        /// "Use Sentence settings" in the paragraph's Sentences expander: while on, the paragraph's own sentence cards are
+        /// hidden and a card with a button to the Sentence tab is shown instead.
+        /// </summary>
+        /// <param name="linked">The stored setting. The switch itself may not be bound yet (expander items get their
+        /// DataContext late); it reports later changes through Toggled.</param>
+        private void WireSentenceLink(bool linked)
+        {
+            Action updateWords = WireAmountMode("ParagraphWords", () => linked);
+
+            void Update()
+            {
+                ParagraphLinkedCard.Visibility = linked ? Visibility.Visible : Visibility.Collapsed;
+                foreach (UIElement card in new UIElement[] { ParagraphWordsCard, ParagraphCommasCard, ParagraphEndingsCard })
+                    card.Visibility = linked ? Visibility.Collapsed : Visibility.Visible;
+                updateWords();
+            }
+
+            ParagraphLinkSentence.Toggled += (_, _) =>
+            {
+                linked = ParagraphLinkSentence.IsOn;
+                Update();
+            };
+            OpenSentenceTab.Click += (_, _) => Navigation.SelectedItem = Navigation.MenuItems[0];
             Update();
         }
 

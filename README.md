@@ -31,7 +31,7 @@ Open Flow Launcher settings → Plugins → Lorem Ipsum Generator. Each type has
 | Type | Settings |
 |---|---|
 | Sentence | Words per sentence, commas, sentence endings (mixed `. ? !` or periods only) |
-| Paragraph | Sentences per paragraph, number of paragraphs, start with "Lorem ipsum", and for the sentences: words per sentence (fixed, or a random length per sentence within a range), commas, sentence endings |
+| Paragraph | Sentences per paragraph, number of paragraphs, start with "Lorem ipsum", and for the sentences: words per sentence (fixed, or a random length per sentence within a range), commas, sentence endings — or "Use Sentence settings" to reuse the Sentence tab's |
 | Words | Word count, separator (space, comma, new line), capitalization |
 | Title | Words per title, capitalization (lowercase, Sentence case, Title Case, UPPERCASE) |
 

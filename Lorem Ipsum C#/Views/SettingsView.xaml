@@ -138,7 +138,18 @@
                                      Description="{DynamicResource flowlauncher_plugin_lorem_setting_paragraph_sentence_options_desc}">
                     <ui:SettingsExpander.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE8E4;" /></ui:SettingsExpander.HeaderIcon>
                     <ui:SettingsExpander.Items>
-                        <ui:SettingsCard Header="{DynamicResource flowlauncher_plugin_lorem_setting_paragraph_words}"
+                        <ui:SettingsCard Header="{DynamicResource flowlauncher_plugin_lorem_setting_paragraph_link}"
+                                         Description="{DynamicResource flowlauncher_plugin_lorem_setting_paragraph_link_desc}">
+                            <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE71B;" /></ui:SettingsCard.HeaderIcon>
+                            <ui:ToggleSwitch x:Name="ParagraphLinkSentence" IsOn="{Binding Paragraph.UseSentenceSettings, Mode=TwoWay}" />
+                        </ui:SettingsCard>
+                        <ui:SettingsCard x:Name="ParagraphLinkedCard" Header="{DynamicResource flowlauncher_plugin_lorem_setting_paragraph_linked}"
+                                         Description="{DynamicResource flowlauncher_plugin_lorem_setting_paragraph_linked_desc}">
+                            <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE8A7;" /></ui:SettingsCard.HeaderIcon>
+                            <Button x:Name="OpenSentenceTab" Content="{DynamicResource flowlauncher_plugin_lorem_setting_paragraph_linked_open}"
+                                    Width="{StaticResource ExpanderInputWidth}" MinWidth="{StaticResource ExpanderInputWidth}" />
+                        </ui:SettingsCard>
+                        <ui:SettingsCard x:Name="ParagraphWordsCard" Header="{DynamicResource flowlauncher_plugin_lorem_setting_paragraph_words}"
                                          Description="{DynamicResource flowlauncher_plugin_lorem_setting_paragraph_words_desc}">
                             <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE9E9;" /></ui:SettingsCard.HeaderIcon>
                             <ComboBox x:Name="ParagraphWordsAmountMode" SelectedValuePath="Tag" SelectedValue="{Binding Paragraph.WordsMode}" Width="{StaticResource ExpanderInputWidth}" MinWidth="{StaticResource ExpanderInputWidth}">
@@ -161,12 +172,12 @@
                             <ui:NumberBox Value="{Binding Paragraph.WordsMax, Mode=TwoWay}" Minimum="1" Maximum="100"
                                           SpinButtonPlacementMode="Compact" Width="{StaticResource ExpanderInputWidth}" MinWidth="{StaticResource ExpanderInputWidth}" />
                         </ui:SettingsCard>
-                        <ui:SettingsCard Header="{DynamicResource flowlauncher_plugin_lorem_setting_commas}"
+                        <ui:SettingsCard x:Name="ParagraphCommasCard" Header="{DynamicResource flowlauncher_plugin_lorem_setting_commas}"
                                          Description="{DynamicResource flowlauncher_plugin_lorem_setting_commas_desc}">
                             <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE70F;" /></ui:SettingsCard.HeaderIcon>
                             <ui:ToggleSwitch IsOn="{Binding Paragraph.Commas, Mode=TwoWay}" />
                         </ui:SettingsCard>
-                        <ui:SettingsCard Header="{DynamicResource flowlauncher_plugin_lorem_setting_punctuation}"
+                        <ui:SettingsCard x:Name="ParagraphEndingsCard" Header="{DynamicResource flowlauncher_plugin_lorem_setting_punctuation}"
                                          Description="{DynamicResource flowlauncher_plugin_lorem_setting_punctuation_desc}">
                             <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE897;" /></ui:SettingsCard.HeaderIcon>
                             <ComboBox SelectedValuePath="Tag" SelectedValue="{Binding Paragraph.Punctuation}" Width="{StaticResource ExpanderInputWidth}" MinWidth="{StaticResource ExpanderInputWidth}">

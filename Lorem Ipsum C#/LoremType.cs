@@ -38,8 +38,9 @@ namespace Flow.Launcher.Plugin.LoremIpsumGenerator
             (n, s, random, limit) =>
             {
                 ParagraphSettings p = s.Paragraph;
-                return LoremGenerator.Paragraphs(p.Count, n, p.SentenceLength(),
-                    p.StartWithLoremIpsum, p.Commas, p.Punctuation, random, limit);
+                SentenceSettings? linked = p.UseSentenceSettings ? s.Sentence : null;
+                return LoremGenerator.Paragraphs(p.Count, n, linked?.DefaultAmount() ?? p.SentenceLength(),
+                    p.StartWithLoremIpsum, linked?.Commas ?? p.Commas, linked?.Punctuation ?? p.Punctuation, random, limit);
             },
             s => s.Paragraph.Count);
 

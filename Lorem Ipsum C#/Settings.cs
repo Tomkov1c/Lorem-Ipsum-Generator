@@ -123,6 +123,12 @@ namespace Flow.Launcher.Plugin.LoremIpsumGenerator
         /// <summary>Number of paragraphs, separated by blank lines.</summary>
         public int Count { get => count; set => count = Settings.Clamp(value, max: MaxCount); }
 
+        /// <summary>
+        /// Sentences in paragraphs use the Sentence tab's length, commas and endings instead of
+        /// <see cref="WordsMode"/>/<see cref="WordsPerSentence"/>/<see cref="WordsMin"/>/<see cref="WordsMax"/>, <see cref="Commas"/> and <see cref="Punctuation"/>.
+        /// </summary>
+        public bool UseSentenceSettings { get; set; }
+
         /// <summary>The first paragraph starts with "Lorem ipsum dolor sit amet, ...".</summary>
         public bool StartWithLoremIpsum { get; set; } = true;
 
