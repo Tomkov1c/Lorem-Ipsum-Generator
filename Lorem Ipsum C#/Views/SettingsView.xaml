@@ -83,8 +83,7 @@
                     <ui:ToggleSwitch IsOn="{Binding Sentence.Commas, Mode=TwoWay}" />
                 </ui:SettingsCard>
                 <ui:SettingsCard
-                                 Header="{DynamicResource flowlauncher_plugin_lorem_setting_punctuation}"
-                                 Description="{DynamicResource flowlauncher_plugin_lorem_setting_punctuation_desc}">
+                                 Header="{DynamicResource flowlauncher_plugin_lorem_setting_punctuation}">
                     <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE897;" /></ui:SettingsCard.HeaderIcon>
                     <ComboBox SelectedValuePath="Tag" SelectedValue="{Binding Sentence.Punctuation}" Width="{StaticResource InputWidth}" MinWidth="{StaticResource InputWidth}">
                         <ComboBoxItem Tag="{x:Static lorem:PunctuationStyle.Mixed}" Content="{DynamicResource flowlauncher_plugin_lorem_punctuation_mixed}" />
@@ -177,8 +176,7 @@
                             <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE70F;" /></ui:SettingsCard.HeaderIcon>
                             <ui:ToggleSwitch IsOn="{Binding Paragraph.Commas, Mode=TwoWay}" />
                         </ui:SettingsCard>
-                        <ui:SettingsCard x:Name="ParagraphEndingsCard" Header="{DynamicResource flowlauncher_plugin_lorem_setting_punctuation}"
-                                         Description="{DynamicResource flowlauncher_plugin_lorem_setting_punctuation_desc}">
+                        <ui:SettingsCard x:Name="ParagraphEndingsCard" Header="{DynamicResource flowlauncher_plugin_lorem_setting_punctuation}">
                             <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE897;" /></ui:SettingsCard.HeaderIcon>
                             <ComboBox SelectedValuePath="Tag" SelectedValue="{Binding Paragraph.Punctuation}" Width="{StaticResource ExpanderInputWidth}" MinWidth="{StaticResource ExpanderInputWidth}">
                                 <ComboBoxItem Tag="{x:Static lorem:PunctuationStyle.Mixed}" Content="{DynamicResource flowlauncher_plugin_lorem_punctuation_mixed}" />
@@ -220,8 +218,7 @@
 
                 <TextBlock Style="{StaticResource GroupHeader}" Text="{DynamicResource flowlauncher_plugin_lorem_group_format}" />
                 <ui:SettingsCard Margin="{StaticResource CardSpacing}"
-                                 Header="{DynamicResource flowlauncher_plugin_lorem_setting_separator}"
-                                 Description="{DynamicResource flowlauncher_plugin_lorem_setting_separator_desc}">
+                                 Header="{DynamicResource flowlauncher_plugin_lorem_setting_separator}">
                     <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE7BC;" /></ui:SettingsCard.HeaderIcon>
                     <ComboBox SelectedValuePath="Tag" SelectedValue="{Binding Words.Separator}" Width="{StaticResource InputWidth}" MinWidth="{StaticResource InputWidth}">
                         <ComboBoxItem Tag="{x:Static lorem:WordSeparator.Space}" Content="{DynamicResource flowlauncher_plugin_lorem_separator_space}" />
@@ -230,8 +227,7 @@
                     </ComboBox>
                 </ui:SettingsCard>
                 <ui:SettingsCard
-                                 Header="{DynamicResource flowlauncher_plugin_lorem_setting_case}"
-                                 Description="{DynamicResource flowlauncher_plugin_lorem_setting_case_desc}">
+                                 Header="{DynamicResource flowlauncher_plugin_lorem_setting_case}">
                     <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE8D2;" /></ui:SettingsCard.HeaderIcon>
                     <ComboBox SelectedValuePath="Tag" SelectedValue="{Binding Words.Case}" Width="{StaticResource InputWidth}" MinWidth="{StaticResource InputWidth}">
                         <ComboBoxItem Tag="{x:Static lorem:TextCase.Lower}" Content="{DynamicResource flowlauncher_plugin_lorem_case_lower}" />
@@ -273,8 +269,7 @@
 
                 <TextBlock Style="{StaticResource GroupHeader}" Text="{DynamicResource flowlauncher_plugin_lorem_group_format}" />
                 <ui:SettingsCard
-                                 Header="{DynamicResource flowlauncher_plugin_lorem_setting_case}"
-                                 Description="{DynamicResource flowlauncher_plugin_lorem_setting_case_desc}">
+                                 Header="{DynamicResource flowlauncher_plugin_lorem_setting_case}">
                     <ui:SettingsCard.HeaderIcon><ui:FontIcon FontFamily="{StaticResource IconFont}" Glyph="&#xE8D2;" /></ui:SettingsCard.HeaderIcon>
                     <ComboBox SelectedValuePath="Tag" SelectedValue="{Binding Title.Case}" Width="{StaticResource InputWidth}" MinWidth="{StaticResource InputWidth}">
                         <ComboBoxItem Tag="{x:Static lorem:TextCase.Lower}" Content="{DynamicResource flowlauncher_plugin_lorem_case_lower}" />

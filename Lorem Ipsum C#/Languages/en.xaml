@@ -50,7 +50,6 @@
     <system:String x:Key="flowlauncher_plugin_lorem_setting_commas">Commas</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_setting_commas_desc">Randomly add commas inside sentences.</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_setting_punctuation">Sentence endings</system:String>
-    <system:String x:Key="flowlauncher_plugin_lorem_setting_punctuation_desc">How sentences end.</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_punctuation_mixed">Mixed ( . ? ! )</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_punctuation_periods">Periods only</system:String>
 
@@ -74,7 +73,6 @@
 
     <system:String x:Key="flowlauncher_plugin_lorem_setting_word_count">Word count</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_setting_separator">Separator</system:String>
-    <system:String x:Key="flowlauncher_plugin_lorem_setting_separator_desc">What goes between the words.</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_separator_space">Space</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_separator_comma">Comma</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_separator_newline">New line</system:String>
@@ -82,7 +80,6 @@
     <system:String x:Key="flowlauncher_plugin_lorem_setting_title_words">Words per title</system:String>
 
     <system:String x:Key="flowlauncher_plugin_lorem_setting_case">Capitalization</system:String>
-    <system:String x:Key="flowlauncher_plugin_lorem_setting_case_desc">How the words are capitalized.</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_case_lower">lowercase</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_case_sentence">Sentence case</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_case_title">Title Case</system:String>
