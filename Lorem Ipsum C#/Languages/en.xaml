@@ -31,10 +31,9 @@
     <system:String x:Key="flowlauncher_plugin_lorem_error_title">Incorrect query</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_error_subtitle">Type s (sentence), p (paragraph), w (words) or t (title), optionally followed by a number.</system:String>
 
-    <system:String x:Key="flowlauncher_plugin_lorem_group_length">Length</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_group_defaults">Defaults</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_group_punctuation">Punctuation</system:String>
-    <system:String x:Key="flowlauncher_plugin_lorem_group_text">Text</system:String>
-    <system:String x:Key="flowlauncher_plugin_lorem_group_format">Format</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_group_format">Formatting</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_setting_default_desc">Used when you don't type a number.</system:String>
 
     <system:String x:Key="flowlauncher_plugin_lorem_section_sentence">Sentence</system:String>
@@ -55,10 +54,12 @@
     <system:String x:Key="flowlauncher_plugin_lorem_setting_paragraph_words_desc">Average sentence length (1–100).</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_setting_paragraph_variation">Length variation</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_setting_paragraph_variation_desc">Sentences can be up to this many words shorter or longer. 0 makes them all the same length.</system:String>
-    <system:String x:Key="flowlauncher_plugin_lorem_setting_paragraph_count">Paragraphs</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_setting_paragraph_count">Number of paragraphs</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_setting_paragraph_count_desc">How many paragraphs to generate (1–10), separated by blank lines.</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_setting_lorem_start">Start with "Lorem ipsum"</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_setting_lorem_start_desc">The first paragraph starts with "Lorem ipsum dolor sit amet, …".</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_setting_paragraph_sentence_options">Sentences</system:String>
+    <system:String x:Key="flowlauncher_plugin_lorem_setting_paragraph_sentence_options_desc">Length and punctuation of the sentences in each paragraph.</system:String>
 
     <system:String x:Key="flowlauncher_plugin_lorem_setting_word_count">Word count</system:String>
     <system:String x:Key="flowlauncher_plugin_lorem_setting_separator">Separator</system:String>
