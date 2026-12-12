@@ -1,0 +1,3 @@
+files:
+  - source: '/Lorem Ipsum C#/Languages/en.xaml'
+    translation: '/Lorem Ipsum C#/Languages/%two_letters_code%.xaml'
