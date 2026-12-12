@@ -1,11 +1,38 @@
-<p align="center" style="width: 70%; margin: 0 auto;"><img src="./.github/NewBannerV1.jpg" alt="screenshot"></p>
+<p align="center">
+    <img alt="Lorem Ipsum Generator" title="Lorem Ipsum Generator" src=".github/NewBannerV1.jpg" width="512">
+</p>
 
+<br>
 
-# Lorem Ipsum Generator
+<p align="center">
+  <a href="https://github.com/ansi-sudo/Lorem-Ipsum-Generator/releases">
+    <img alt="github" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/available/github_vector.svg">
+  </a>
+  <a href="https://crowdin.com/project/lorem-ipsum-generator-flow-launcher">
+    <img alt="crowdin" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/translate/crowdin_vector.svg">
+  </a>
+</p>
 
-Generate Lorem Ipsum paragraphs, sentences, words and titles from [Flow Launcher](https://www.flowlauncher.com/). The text is copied to your clipboard.
+A [Flow Launcher](https://www.flowlauncher.com/) plugin that generates Lorem Ipsum sentences, paragraphs, words and titles and copies them to your clipboard. No more opening a website every time you need placeholder text.
 
-When I design I usually use Lorem Ipsum because I'm too lazy to write something myself. I usually go on a Lorem Ipsum generator I find on google, I wanted to remove the extra step, so I made this plugin that I could use from Flow Launcher.
+## Features
+- Four types: sentences, paragraphs, words and Title Cased headlines
+- Live preview of every type as you type
+- Fixed amounts or random ranges, both in the query and as defaults
+- Multiple paragraphs, optionally starting with "Lorem ipsum dolor sit amet, …"
+- Commas, sentence endings, word separators and capitalization options
+- Paragraphs can reuse the Sentence settings or have their own
+- Handles huge amounts without slowing Flow Launcher down
+
+## Screenshots
+
+![Lorem Ipsum Generator in Flow Launcher](.github/screenshot.gif)
+
+## How to install
+Type this in Flow Launcher and press <kbd>Enter</kbd>.
+```
+pm install lorem
+```
 
 ## Usage
 
@@ -20,39 +47,40 @@ Type `lorem` to see every type with a preview. Press <kbd>Enter</kbd> (or <kbd>C
 | `lorem s 5-12` | A sentence with a random length between 5 and 12 words (works for every type) |
 | `lorem 10` | Every type, with 10 as the amount |
 
-- You can type the type's full name or any prefix of it (`sent`, `paragraph`).
-- The space before the number is optional (`lorem s12`).
-- Amounts range from 1 to 500. In a range the amount is picked at random every time, and the order doesn't matter (`12-5` works too).
+> - You can type the type's full name or any prefix of it (`sent`, `paragraph`).
+> - The space before the number is optional (`lorem s12`).
+> - Amounts go from 1 to 500. In a range the amount is picked at random every time, and the order doesn't matter (`12-5` works too).
 
-## Settings
+## How to customize/configure
 
-Open Flow Launcher settings → Plugins → Lorem Ipsum Generator. Each type has its own section:
-
-| Type | Settings |
-|---|---|
-| Sentence | Words per sentence, commas, sentence endings (mixed `. ? !` or periods only) |
-| Paragraph | Sentences per paragraph, number of paragraphs, start with "Lorem ipsum", and for the sentences: words per sentence (fixed, or a random length per sentence within a range), commas, sentence endings — or "Use Sentence settings" to reuse the Sentence tab's |
-| Words | Word count, separator (space, comma, new line), capitalization |
-| Title | Words per title, capitalization (lowercase, Sentence case, Title Case, UPPERCASE) |
-
-Every type's default amount (used when you don't type a number) can be **Fixed** or a **Range**; a range picks a random amount every time. The number or range you type in a query overrides it. For paragraphs, that amount is the sentences per paragraph.
-
-## How to install
-Type this in Flow Launcher and press enter.
+Every type has its own tab in the plugin settings.
 ```
-pm install lorem
+Flow Launcher settings > Plugins > Lorem Ipsum Generator
 ```
 
-## Planned Features
+<br>
 
-- [x] Setting default range / amount
-- [x] Type specific settings
-- [ ] Length range and precision
-- [ ] More types that can be generated
+Every type's default amount (used when you don't type a number) can be **Fixed** or a **Range**. A range picks a random amount every time. A number or range typed in the query overrides it. For paragraphs, the amount is the sentences per paragraph.
 
-# Credits
-* Icons by [Icon8](https://icons8.com/)
+## Translations
 
-<a href="https://ko-fi.com/tomkliner">
-  <img alt="ghsponsors-singular" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/donate/kofi-singular_vector.svg">
+The plugin is translated on [Crowdin](https://crowdin.com/project/lorem-ipsum-generator-flow-launcher). Missing your language or found a bad translation? Help out there.
+
+## Feedback
+
+Feel free to send feedback on the [issues page](https://github.com/ansi-sudo/Lorem-Ipsum-Generator/issues). Feature requests and bug reports are always welcome! Stars too :)
+
+<details>
+  <summary>Credits</summary>
+  <ul>
+    <li><a href="https://icons8.com/">Icons8</a> (Icons)</li>
+    <li><a href="https://intergrav.github.io/devins-badges-docs/">Devin's badges</a> (Readme badges)</li>
+    <li><a href="https://crowdin.com/">Crowdin</a> (Translations)</li>
+  </ul>
+</details>
+
+<hr>
+
+<a href="https://ko-fi.com/ansi">
+  <img alt="ko-fi" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/donate/kofi-singular_vector.svg">
 </a>
