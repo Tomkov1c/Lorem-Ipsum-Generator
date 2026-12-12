@@ -1,5 +1,5 @@
 <p align="center">
-    <img alt="Lorem Ipsum Generator" title="Lorem Ipsum Generator" src=".github/NewBannerV1.jpg" width="512">
+    <img alt="Lorem Ipsum Generator" title="Lorem Ipsum Generator" src=".github/NewBannerV1.jpg">
 </p>
 
 <br>
@@ -79,7 +79,7 @@ Feel free to send feedback on the [issues page](https://github.com/ansi-sudo/Lor
   </ul>
 </details>
 
-<hr>
+<br>
 
 <a href="https://ko-fi.com/ansi">
   <img alt="ko-fi" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/donate/kofi-singular_vector.svg">
