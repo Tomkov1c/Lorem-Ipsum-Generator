@@ -2,11 +2,6 @@ name: Publish
 permissions:
   contents: write
 on:
-  pull_request:
-    branches:
-      - main
-    types:
-      - closed
   workflow_dispatch:
     inputs:
       release_note:
@@ -15,7 +10,6 @@ on:
         type: string
 jobs:
   build:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.pull_request.merged }}
     runs-on: windows-latest
     defaults:
       run:
@@ -25,10 +19,30 @@ jobs:
         with:
           ref: main
 
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: 8.0.x
+      - name: Check release identity
+        run: |
+          $plugin = Get-Content -Raw "Lorem Ipsum C#/plugin.json" | ConvertFrom-Json
+          $assembly = ([xml](Get-Content -Raw "Lorem Ipsum C#/Lorem Ipsum C#.csproj")).Project.PropertyGroup.AssemblyName | Where-Object { $_ } | Select-Object -First 1
+          $expected = [ordered]@{
+            'plugin.json ID'              = @($plugin.ID, 'e483e4f2-ec67-3c54-2aea-f823c5e5f61b')
+            'plugin.json ActionKeyword'   = @($plugin.ActionKeyword, 'lorem')
+            'plugin.json Name'            = @($plugin.Name, 'Lorem Ipsum Generator')
+            'plugin.json ExecuteFileName' = @($plugin.ExecuteFileName, 'Flow.Launcher.Plugin.LoremIpsumGenerator.dll')
+            'csproj AssemblyName'         = @($assembly, 'Flow.Launcher.Plugin.LoremIpsumGenerator')
+          }
+          $failed = $false
+          foreach ($check in $expected.GetEnumerator()) {
+            $actual, $wanted = $check.Value
+            if ($actual -cne $wanted) {
+              "::error::$($check.Key) is '$actual', expected '$wanted'"
+              $failed = $true
+            }
+          }
+          if ($plugin.Version -notmatch '^\d+\.\d+\.\d+$') {
+            "::error::plugin.json Version '$($plugin.Version)' is not in the form X.Y.Z"
+            $failed = $true
+          }
+          if ($failed) { exit 1 }
 
       - name: Read version and release title
         id: meta
@@ -36,9 +50,19 @@ jobs:
           RELEASE_NOTE: ${{ github.event.inputs.release_note }}
         run: |
           $version = (Get-Content -Raw "Lorem Ipsum C#/plugin.json" | ConvertFrom-Json).Version
+          git ls-remote --exit-code --tags origin "refs/tags/v$version" | Out-Null
+          if ($LASTEXITCODE -eq 0) {
+            "::error::v$version is already released. Bump Version in plugin.json."
+            exit 1
+          }
           $title = if ($env:RELEASE_NOTE) { "$version - $env:RELEASE_NOTE" } else { $version }
           "version=$version" >> $env:GITHUB_OUTPUT
           "title=$title" >> $env:GITHUB_OUTPUT
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
 
       - name: Build
         working-directory: Lorem Ipsum C#
